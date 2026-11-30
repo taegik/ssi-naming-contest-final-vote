@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
   :root {
-    --bg: #1C1A20;
-    --bg-2: #26232C;
-    --bg-3: #302D38;
-    --line: #3D3946;
-    --green: #00E02C;
-    --mint: #00FFD7;
-    --lime: #DFFF37;
-    --pink: #FF8DBE;
+    --bg: #06383B;
+    --bg-2: #0B4A4D;
+    --bg-3: #115C60;
+    --line: #1E7A7E;
+    --green: #00B1AE;
+    --mint: #FFC93C;
+    --lime: #FFF1D0;
+    --pink: #FF8A7A;
     --white: #F7F8F6;
     --muted: #B4B8C0;
     --danger: #FF6B6B;
@@ -80,8 +80,8 @@
     margin-top: 14px; border-radius: 18px; padding: 13px 18px; font-weight: 800; font-size: .95rem;
     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   }
-  .phase.open { background: rgba(0,224,44,.14); color: var(--green); border: 1.5px solid rgba(0,224,44,.5); }
-  .phase.before { background: rgba(223,255,55,.12); color: var(--lime); border: 1.5px solid rgba(223,255,55,.5); }
+  .phase.open { background: rgba(0,177,174,.14); color: var(--green); border: 1.5px solid rgba(0,177,174,.5); }
+  .phase.before { background: rgba(255,241,208,.12); color: var(--lime); border: 1.5px solid rgba(255,241,208,.5); }
   .phase.closed { background: rgba(255,107,107,.12); color: var(--danger); border: 1.5px solid rgba(255,107,107,.5); }
   .phase.down { background: rgba(255,255,255,.08); color: var(--muted); border: 1.5px solid var(--line); }
   .phase .dday { font-family: var(--disp); font-weight: 400; font-size: 1.5rem; line-height: 1; }
@@ -157,7 +157,7 @@
   }
   select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--mint) 50%), linear-gradient(135deg, var(--mint) 50%, transparent 50%); background-position: calc(100% - 22px) 22px, calc(100% - 16px) 22px; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
   input::placeholder { color: #6E6A78; }
-  input:focus, select:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(0,255,215,.18); }
+  input:focus, select:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(255,201,60,.18); }
   input:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
   .consent { margin-top: 16px; background: var(--bg); border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; font-size: .82rem; color: var(--muted); }
   .consent label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-weight: 600; color: var(--white); }
@@ -166,16 +166,16 @@
     width: 100%; height: 60px; margin-top: 20px; border: none; border-radius: 999px; background: var(--lime); color: var(--bg);
     font-family: var(--disp); font-size: 1.4rem; letter-spacing: -.01em; cursor: pointer; transition: .15s;
   }
-  .btn-main:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 0 rgba(223,255,55,.25); }
+  .btn-main:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 0 rgba(255,241,208,.25); }
   .btn-main:disabled { background: #46424F; color: #8C8896; cursor: not-allowed; }
   .btn-sub { background: var(--mint); }
   .notice { display: none; margin-bottom: 16px; border-radius: 20px; padding: 14px 18px; font-size: .88rem; font-weight: 700; }
   .notice.show { display: block; }
-  .notice.edit { background: rgba(0,255,215,.12); border: 1.5px solid rgba(0,255,215,.5); color: var(--mint); }
+  .notice.edit { background: rgba(255,201,60,.12); border: 1.5px solid rgba(255,201,60,.5); color: var(--mint); }
   .notice.edit button { margin-left: 10px; }
   .link-btn { background: none; border: 1.5px solid currentColor; color: inherit; border-radius: 999px; padding: 4px 14px; font-size: .78rem; font-weight: 800; cursor: pointer; }
   .result-box { margin-top: 20px; border-radius: 22px; padding: 18px 20px; }
-  .result-box.ok { background: rgba(0,255,215,.1); border: 1.5px solid rgba(0,255,215,.5); }
+  .result-box.ok { background: rgba(255,201,60,.1); border: 1.5px solid rgba(255,201,60,.5); }
   .result-box.err { background: rgba(255,107,107,.1); border: 1.5px solid rgba(255,107,107,.5); color: var(--danger); }
 
   /* ---------- INFO BAND ---------- */
@@ -224,7 +224,7 @@
   .phone-wrap { align-self: center; flex: none; text-align: center; }
   @media (min-width: 700px) { .hero-grid { flex-direction: row; align-items: center; justify-content: space-between; } }
   .phone { position: relative; display: block; width: 214px; height: 438px; padding: 9px; border: 0; border-radius: 38px; background: #0c0b0e; cursor: pointer; transform: rotate(4deg);
-    box-shadow: 0 0 0 2px #3D3946, 0 26px 50px rgba(0,0,0,.5), 0 0 70px rgba(0,255,215,.14); transition: transform .25s; }
+    box-shadow: 0 0 0 2px #1E7A7E, 0 26px 50px rgba(0,0,0,.5), 0 0 70px rgba(255,201,60,.14); transition: transform .25s; }
   .phone:hover { transform: rotate(2deg) translateY(-3px); }
   .phone:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
   .phone-screen { position: relative; display: block; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #000; }
@@ -295,7 +295,7 @@
     </div>
 
     <div class="tagline">
-      <svg width="34" height="26" viewBox="0 0 54 40" fill="#00E02C" aria-hidden="true"><path d="M27 40V26" stroke="#00E02C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M27 28C27 14 17 6 2 6c0 14 10 22 25 22z"/><path d="M27 24c0-11 8-18 25-18 0 13-9 18-25 18z"/></svg>
+      <svg width="34" height="26" viewBox="0 0 54 40" fill="#00B1AE" aria-hidden="true"><path d="M27 40V26" stroke="#00B1AE" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M27 28C27 14 17 6 2 6c0 14 10 22 25 22z"/><path d="M27 24c0-11 8-18 25-18 0 13-9 18-25 18z"/></svg>
       완성보다 속도, 성공보다 시도
     </div>
     <div class="hero-grid">
@@ -449,7 +449,7 @@
         <button type="button" class="btn-chip" onclick="drawWinners()">🎁 기프티콘 추첨</button>
         <button type="button" class="btn-chip ghost" onclick="closeModal('admin-modal')">닫기</button>
       </div>
-      <div id="winners" style="display:none;background:rgba(0,255,215,.1);border:1.5px solid rgba(0,255,215,.5);border-radius:16px;padding:14px;margin-bottom:14px;font-size:.88rem"></div>
+      <div id="winners" style="display:none;background:rgba(255,201,60,.1);border:1.5px solid rgba(255,201,60,.5);border-radius:16px;padding:14px;margin-bottom:14px;font-size:.88rem"></div>
       <div style="overflow-x:auto"><table><thead><tr><th>No</th><th>참여일시</th><th>후보</th><th>계열사</th><th>성함</th><th>연락처</th></tr></thead><tbody id="admin-tbody"></tbody></table></div>
     </div>
   </div>
@@ -740,7 +740,7 @@ function drawWinners() {
 
 /* ---------- 휴대폰 목업: 후보 1~5 롤링 ---------- */
 const LOGO_SVG = (c) => `<svg class="logo" width="44" height="37" viewBox="0 0 1221 1019" fill="${c}" aria-hidden="true"><path class="lg-big" d="M741 36L704 18L664 6L629 1L593 1L557 6L517 18L485 33L452 55L419 86L403 106L384 136L368 172L360 200L355 231L354 266L358 303L355 352L342 395L319 435L287 469L257 490L224 505L164 522L117 546L89 567L64 592L46 615L22 658L7 703L1 743L1 779L4 804L17 852L40 898L73 940L108 970L143 991L187 1008L228 1016L275 1017L315 1011L348 1001L384 984L418 961L441 940L468 907L485 879L499 847L507 820L513 781L513 743L509 707L512 667L523 628L535 603L548 583L581 548L615 525L649 511L704 496L747 474L788 442L820 405L845 361L862 308L867 250L861 202L846 155L818 106L783 67Z"/><circle class="lg-dot" cx="963" cy="761" r="257"/></svg>`;
-const ICON_COLOR = { c1: "#00FFD7", c2: "#00E02C", c3: "#DFFF37", c4: "#F7F8F6", c5: "#1C1A20" };
+const ICON_COLOR = { c1: "#FFC93C", c2: "#00B1AE", c3: "#FFF1D0", c4: "#F7F8F6", c5: "#06383B" };
 let phoneIdx = 0, phoneTimer = null, phonePausedUntil = 0;
 const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 

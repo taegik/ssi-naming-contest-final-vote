@@ -3,1407 +3,683 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>상상인그룹 통합앱 네이밍 결선 투표</title>
+<title>상상인그룹 통합앱 네이밍 2차 전사투표</title>
+<meta name="description" content="상상인그룹 통합앱 네이밍 최종 후보 5개, 여러분의 한 표로 정해 주세요. 2026.12.02(수) ~ 12.08(화)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
-  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-
   :root {
-    --mint: #00BFB6;
-    --mint-dark: #009B93;
-    --mint-soft: #E8FAF8;
-    --mint-border: #B2EDE9;
-    --navy: #273646;
-    --navy-dark: #19222C;
-    --gold: #CDB689;
-    --bg: #F2F4F6;
-    --surface: #FFFFFF;
-    --text-1: #191F28;
-    --text-2: #4E5968;
-    --text-3: #8B95A1;
-    --line: #E5E8EB;
-    --danger: #D13B33;
-    --radius-lg: 20px;
-    --radius-md: 14px;
-    --shadow-sm: 0 2px 8px rgba(16, 20, 24, 0.04);
-    --shadow-md: 0 10px 28px rgba(16, 20, 24, 0.08);
+    --bg: #1C1A20;
+    --bg-2: #26232C;
+    --bg-3: #302D38;
+    --line: #3D3946;
+    --green: #00E02C;
+    --mint: #00FFD7;
+    --lime: #DFFF37;
+    --pink: #FF8DBE;
+    --white: #F7F8F6;
+    --muted: #B4B8C0;
+    --danger: #FF6B6B;
+    --disp: 'Black Han Sans', 'Pretendard', sans-serif;
+    --txt: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
   }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
-  }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    background: var(--bg);
-    color: var(--text-1);
-    line-height: 1.6;
-    font-size: 15px;
-    word-break: keep-all;
-    -webkit-font-smoothing: antialiased;
+    background: var(--bg); color: var(--white);
+    font-family: var(--txt); font-size: 15px; line-height: 1.6;
+    word-break: keep-all; -webkit-font-smoothing: antialiased;
   }
+  button, input, select { font-family: inherit; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 18px; }
 
-  /* Hero Header */
-  .hero {
-    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 70%, #1F3D47 100%);
-    color: #FFFFFF;
-    padding: 36px 20px 56px;
-    border-bottom: 4px solid var(--mint);
-    text-align: center;
+  /* ---------- HERO ---------- */
+  .hero { position: relative; overflow: hidden; padding: 34px 0 30px; }
+  .deco { position: absolute; inset: 0; pointer-events: none; }
+  .deco i { position: absolute; display: block; border-radius: 4px; }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .slogan b { display: block; font-size: 1.12rem; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
+  .slogan span { display: block; margin-top: 6px; font-size: .6rem; font-weight: 500; color: var(--muted); letter-spacing: .04em; line-height: 1.4; max-width: 230px; }
+  .stamp {
+    flex: none; width: 92px; height: 92px; border-radius: 50%; background: var(--lime); color: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-9deg);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--lime);
   }
+  .stamp strong { font-family: var(--disp); font-weight: 400; font-size: 1.7rem; line-height: .98; text-align: center; }
+  .stamp span { margin-top: 3px; font-size: .5rem; font-weight: 800; letter-spacing: .14em; }
 
-  .hero-inner {
-    max-width: 780px;
-    margin: 0 auto;
+  .tagline { margin-top: 22px; display: flex; align-items: center; gap: 8px; color: var(--green); font-weight: 700; font-size: .95rem; }
+  .title { margin-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .trow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; border-radius: 999px; white-space: nowrap;
+    font-family: var(--disp); font-weight: 400; line-height: 1; letter-spacing: -.02em;
+    font-size: clamp(1.9rem, 8.4vw, 3.4rem); height: clamp(54px, 13.4vw, 90px); padding: 0 clamp(18px, 4.6vw, 34px);
   }
+  .t-mint { font-family: var(--disp); color: var(--mint); font-size: clamp(2.2rem, 9.6vw, 3.9rem); line-height: 1; }
+  .p-out-g { border: clamp(3px, .9vw, 6px) solid var(--green); color: var(--green); }
+  .p-fill-m { background: var(--mint); color: var(--bg); }
+  .p-out-m { border: clamp(3px, .9vw, 6px) solid var(--mint); color: var(--mint); }
+  .p-fill-g { background: var(--green); color: var(--bg); }
+  .p-fill-l { background: var(--lime); color: var(--bg); }
+  .p-fill-l small { font-size: .45em; margin: 0 .1em; }
 
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(0, 191, 182, 0.18);
-    border: 1px solid rgba(0, 191, 182, 0.45);
-    color: #7CECE6;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 5px 14px;
-    border-radius: 999px;
-    margin-bottom: 14px;
+  .funnel {
+    margin-top: 22px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px;
+    background: rgba(255,255,255,.08); border-radius: 22px; padding: 12px 18px; font-weight: 700; font-size: .92rem;
   }
+  .funnel .n { font-family: var(--disp); font-size: 1.25rem; color: var(--mint); margin-left: 4px; }
+  .funnel .ar { color: #7B7885; font-size: .75rem; }
+  .funnel .fin { background: var(--lime); color: var(--bg); border-radius: 999px; padding: 3px 14px; font-weight: 800; }
+  .funnel .fin .n { color: var(--bg); }
+  .funnel .ask { margin-left: auto; font-weight: 800; }
+  .funnel .ask b { color: var(--green); }
+  @media (max-width: 560px) { .funnel .ask { margin-left: 0; width: 100%; } .slogan span { display: none; } }
 
-  .hero h1 {
-    font-size: 1.85rem;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.3;
-    margin-bottom: 10px;
+  .phase {
+    margin-top: 14px; border-radius: 18px; padding: 13px 18px; font-weight: 800; font-size: .95rem;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   }
+  .phase.open { background: rgba(0,224,44,.14); color: var(--green); border: 1.5px solid rgba(0,224,44,.5); }
+  .phase.before { background: rgba(223,255,55,.12); color: var(--lime); border: 1.5px solid rgba(223,255,55,.5); }
+  .phase.closed { background: rgba(255,107,107,.12); color: var(--danger); border: 1.5px solid rgba(255,107,107,.5); }
+  .phase.down { background: rgba(255,255,255,.08); color: var(--muted); border: 1.5px solid var(--line); }
+  .phase .dday { font-family: var(--disp); font-weight: 400; font-size: 1.5rem; line-height: 1; }
 
-  .hero p {
-    font-size: 0.96rem;
-    color: #CBD5E1;
-    max-width: 600px;
-    margin: 0 auto;
-  }
+  /* ---------- 3 STEPS ---------- */
+  .steps-card { background: var(--pink); color: var(--bg); border-radius: 30px; padding: 20px 22px 22px; margin-top: 6px; }
+  .steps-card h2 { font-family: var(--disp); font-weight: 400; font-size: 1.55rem; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 12px; }
+  .steps-card ol { list-style: none; display: grid; gap: 8px; }
+  .steps-card li { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.5); border-radius: 999px; padding: 7px 16px 7px 7px; font-size: .86rem; font-weight: 600; }
+  .steps-card li b { flex: none; background: var(--bg); color: var(--pink); font-size: .7rem; font-weight: 900; letter-spacing: .04em; border-radius: 999px; padding: 6px 12px; }
+  .steps-card li em { font-style: normal; font-weight: 900; margin-right: 4px; }
 
-  .hero-meta-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 16px;
+  /* ---------- TABS ---------- */
+  main { padding: 26px 0 10px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-2); padding: 6px; border-radius: 999px; margin-bottom: 18px; }
+  .tab {
+    height: 46px; border: none; border-radius: 999px; background: transparent; color: var(--muted);
+    font-size: .92rem; font-weight: 800; cursor: pointer; transition: .15s;
   }
+  .tab.active { background: var(--mint); color: var(--bg); }
 
-  .event-pill {
-    display: inline-block;
-    background: rgba(205, 182, 137, 0.2);
-    border: 1px solid rgba(205, 182, 137, 0.5);
-    color: #F5E6C8;
-    font-size: 0.84rem;
-    font-weight: 700;
-    padding: 6px 16px;
-    border-radius: 999px;
-  }
+  .card { background: var(--bg-2); border-radius: 30px; padding: 26px 24px; margin-bottom: 18px; }
+  .step-label { display: inline-block; font-size: .72rem; font-weight: 900; letter-spacing: .05em; background: var(--lime); color: var(--bg); border-radius: 999px; padding: 4px 12px; margin-bottom: 10px; }
+  .card-title { font-family: var(--disp); font-weight: 400; font-size: 1.45rem; line-height: 1.25; letter-spacing: -.02em; }
+  .card-sub { margin: 6px 0 18px; font-size: .86rem; color: var(--muted); }
 
-  .deadline-pill {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #E2E8F0;
-    font-size: 0.84rem;
-    font-weight: 700;
-    padding: 6px 16px;
-    border-radius: 999px;
+  /* ---------- CANDIDATES ---------- */
+  .cands { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 700px) { .cands { grid-template-columns: 1fr 1fr; } .cand:last-child { grid-column: 1 / -1; } }
+  .cand {
+    position: relative; border-radius: 30px; padding: 20px 22px 20px 20px; cursor: pointer; color: var(--bg);
+    display: flex; gap: 14px; border: 4px solid transparent; transition: transform .15s, box-shadow .15s, border-color .15s; outline: none;
   }
+  .cand:hover { transform: translateY(-2px); }
+  .cand:focus-visible { box-shadow: 0 0 0 3px var(--white); }
+  .cand.locked { cursor: default; }
+  .cand.locked:hover { transform: none; }
+  .c1 { background: var(--mint); } .c2 { background: var(--green); } .c3 { background: var(--lime); } .c4 { background: var(--white); }
+  .c5 { background: var(--bg); color: var(--white); border-color: var(--mint); }
+  .cand .no {
+    flex: none; width: 42px; height: 42px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.3rem; line-height: 1; margin-top: 4px; color: var(--white); transition: .15s;
+  }
+  .c1 .no { color: var(--mint); } .c2 .no { color: var(--green); } .c3 .no { color: var(--lime); } .c5 .no { background: var(--mint); color: var(--bg); }
+  .cand .body { min-width: 0; flex: 1; }
+  .cand .nm { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding-right: 74px; }
+  .cand h3 { font-family: var(--disp); font-weight: 400; font-size: 2.15rem; line-height: 1.05; letter-spacing: -.025em; }
+  .cand .sub { font-size: .82rem; font-weight: 800; opacity: .78; }
+  .cand .rule { position: absolute; right: 18px; top: 18px; font-size: .68rem; font-weight: 800; border-radius: 999px; padding: 3px 11px; background: var(--bg); color: var(--white); }
+  .c1 .rule { color: var(--mint); } .c2 .rule { color: var(--green); } .c3 .rule { color: var(--lime); } .c5 .rule { background: var(--mint); color: var(--bg); }
+  .cand .slo { margin-top: 10px; font-size: 1rem; font-weight: 800; line-height: 1.38; letter-spacing: -.02em; }
+  .cand .mean { margin-top: 6px; font-size: .82rem; line-height: 1.5; font-weight: 500; opacity: .82; }
+  .cand .merged { margin-top: 10px; font-size: .78rem; line-height: 1.5; border-top: 1.5px dashed currentColor; padding-top: 8px; opacity: .85; }
+  .cand .merged b { font-weight: 900; margin-right: 6px; }
+  .cand .chosen {
+    position: absolute; right: 18px; bottom: 16px; display: none; align-items: center; gap: 6px;
+    background: var(--bg); color: var(--white); font-weight: 900; font-size: .78rem; border-radius: 999px; padding: 5px 14px;
+  }
+  .cand.selected { border-color: var(--white); box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--pink); transform: translateY(-2px); }
+  .c4.selected { border-color: var(--bg); }
+  .cand.selected .chosen { display: inline-flex; }
+  .cand.selected .nm { padding-right: 74px; }
+  .c5 .chosen { background: var(--mint); color: var(--bg); }
 
-  /* Main Container */
-  .container {
-    max-width: 820px;
-    margin: -30px auto 0;
-    padding: 0 18px 80px;
-    position: relative;
-    z-index: 10;
+  /* ---------- FORM ---------- */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fg { display: flex; flex-direction: column; gap: 6px; }
+  .fg label { font-size: .84rem; font-weight: 800; }
+  .req { color: var(--pink); margin-left: 2px; }
+  input[type="text"], input[type="tel"], input[type="password"], select {
+    width: 100%; height: 50px; padding: 0 16px; border: 2px solid var(--line); border-radius: 16px;
+    font-size: .95rem; color: var(--white); background: var(--bg); outline: none; transition: .15s;
   }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--mint) 50%), linear-gradient(135deg, var(--mint) 50%, transparent 50%); background-position: calc(100% - 22px) 22px, calc(100% - 16px) 22px; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+  input::placeholder { color: #6E6A78; }
+  input:focus, select:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(0,255,215,.18); }
+  input:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
+  .consent { margin-top: 16px; background: var(--bg); border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; font-size: .82rem; color: var(--muted); }
+  .consent label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; font-weight: 600; color: var(--white); }
+  .consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex: none; }
+  .btn-main {
+    width: 100%; height: 60px; margin-top: 20px; border: none; border-radius: 999px; background: var(--lime); color: var(--bg);
+    font-family: var(--disp); font-size: 1.4rem; letter-spacing: -.01em; cursor: pointer; transition: .15s;
+  }
+  .btn-main:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 0 rgba(223,255,55,.25); }
+  .btn-main:disabled { background: #46424F; color: #8C8896; cursor: not-allowed; }
+  .btn-sub { background: var(--mint); }
+  .notice { display: none; margin-bottom: 16px; border-radius: 20px; padding: 14px 18px; font-size: .88rem; font-weight: 700; }
+  .notice.show { display: block; }
+  .notice.edit { background: rgba(0,255,215,.12); border: 1.5px solid rgba(0,255,215,.5); color: var(--mint); }
+  .notice.edit button { margin-left: 10px; }
+  .link-btn { background: none; border: 1.5px solid currentColor; color: inherit; border-radius: 999px; padding: 4px 14px; font-size: .78rem; font-weight: 800; cursor: pointer; }
+  .result-box { margin-top: 20px; border-radius: 22px; padding: 18px 20px; }
+  .result-box.ok { background: rgba(0,255,215,.1); border: 1.5px solid rgba(0,255,215,.5); }
+  .result-box.err { background: rgba(255,107,107,.1); border: 1.5px solid rgba(255,107,107,.5); color: var(--danger); }
 
-  .card {
-    background: var(--surface);
-    border-radius: var(--radius-lg);
-    padding: 26px 28px;
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 20px;
-    border: 1px solid rgba(229, 232, 235, 0.8);
-  }
+  /* ---------- INFO BAND ---------- */
+  .band { background: var(--green); color: var(--bg); margin-top: 26px; padding: 30px 0 34px; }
+  .band h2 { font-family: var(--disp); font-weight: 400; font-size: 1.5rem; margin-bottom: 14px; }
+  .line { display: flex; align-items: flex-start; gap: 14px; border-bottom: 2.5px solid var(--bg); padding: 10px 0; }
+  .line:last-of-type { border-bottom: 0; }
+  .lab { flex: none; width: 84px; text-align: center; background: var(--bg); color: var(--green); border-radius: 999px; font-weight: 800; font-size: .8rem; padding: 4px 0; margin-top: 2px; }
+  .line p { font-size: .92rem; font-weight: 600; line-height: 1.5; }
+  .line p b { font-weight: 900; }
+  .affil { margin-top: 12px; background: var(--bg); color: var(--green); border-radius: 18px; padding: 10px 16px; font-size: .78rem; font-weight: 700; line-height: 1.6; }
+  .affil b { color: var(--white); margin-right: 6px; }
 
-  .step-label {
-    display: inline-block;
-    font-size: 0.76rem;
-    font-weight: 800;
-    color: var(--mint-dark);
-    background: var(--mint-soft);
-    padding: 3px 10px;
-    border-radius: 6px;
-    margin-bottom: 8px;
-  }
+  footer { background: var(--bg); padding: 22px 0 36px; text-align: center; font-size: .78rem; color: #8C8896; }
+  .admin-btn { margin-top: 10px; background: none; border: 1.5px solid var(--line); color: #8C8896; border-radius: 999px; padding: 6px 16px; font-size: .76rem; font-weight: 700; cursor: pointer; }
+  .admin-btn:hover { color: var(--white); border-color: var(--muted); }
 
-  .card-title {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: var(--text-1);
-    letter-spacing: -0.02em;
-    margin-bottom: 4px;
-  }
-
-  .card-sub {
-    font-size: 0.88rem;
-    color: var(--text-2);
-    margin-bottom: 20px;
-  }
-
-  /* Mode Switch Tabs (신규 투표 vs 내 투표 확인/수정) */
-  .mode-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    background: #FFFFFF;
-    padding: 6px;
-    border-radius: 16px;
-    box-shadow: var(--shadow-sm);
-    margin-bottom: 18px;
-    border: 1px solid var(--line);
-  }
-
-  .mode-tab-btn {
-    height: 44px;
-    border: none;
-    border-radius: 12px;
-    background: transparent;
-    font-size: 0.94rem;
-    font-weight: 700;
-    color: var(--text-2);
-    cursor: pointer;
-    transition: 0.15s;
-  }
-
-  .mode-tab-btn.active {
-    background: var(--navy);
-    color: #FFFFFF;
-  }
-
-  /* Closed Alert Banner */
-  .closed-banner {
-    display: none;
-    background: #FEF2F2;
-    border: 1.5px solid #FECACA;
-    color: #991B1B;
-    border-radius: 14px;
-    padding: 16px 20px;
-    margin-bottom: 18px;
-    font-weight: 700;
-    text-align: center;
-  }
-
-  /* Edit Mode Banner */
-  .edit-mode-banner {
-    display: none;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    background: var(--mint-soft);
-    border: 1.5px solid var(--mint-border);
-    color: var(--navy);
-    border-radius: 14px;
-    padding: 14px 18px;
-    margin-bottom: 18px;
-    font-size: 0.9rem;
-  }
-
-  /* Candidate Selection Cards */
-  .cand-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .cand-option {
-    border: 2px solid var(--line);
-    border-radius: 16px;
-    padding: 20px 22px;
-    cursor: pointer;
-    transition: all 0.16s ease;
-    background: #FFFFFF;
-    position: relative;
-  }
-
-  .cand-option:hover {
-    border-color: var(--mint);
-    background: #FAFEFE;
-    box-shadow: var(--shadow-md);
-  }
-
-  .cand-option.selected {
-    border-color: var(--mint);
-    background: var(--mint-soft);
-    box-shadow: 0 6px 20px rgba(0, 191, 182, 0.14);
-  }
-
-  .cand-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
-  }
-
-  .radio-circle {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 2px solid #CBD5E1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    background: #FFFFFF;
-    transition: 0.15s;
-  }
-
-  .cand-option.selected .radio-circle {
-    border-color: var(--mint);
-    background: var(--mint);
-  }
-
-  .cand-option.selected .radio-circle::after {
-    content: "";
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #FFFFFF;
-  }
-
-  .cand-num {
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: var(--navy);
-    background: #F1F5F9;
-    padding: 3px 9px;
-    border-radius: 6px;
-  }
-
-  .cand-option.selected .cand-num {
-    background: var(--navy);
-    color: #FFFFFF;
-  }
-
-  .cand-name {
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: var(--text-1);
-    letter-spacing: -0.02em;
-  }
-
-  .cand-slogan {
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: var(--mint-dark);
-    margin-bottom: 6px;
-    padding-left: 36px;
-  }
-
-  .cand-desc {
-    font-size: 0.88rem;
-    color: var(--text-2);
-    line-height: 1.6;
-    padding-left: 36px;
-  }
-
-  /* Form Fields */
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .form-group.full {
-    grid-column: 1 / -1;
-  }
-
-  .form-group label {
-    font-size: 0.86rem;
-    font-weight: 700;
-    color: var(--text-1);
-  }
-
-  .req {
-    color: var(--danger);
-    margin-left: 2px;
-  }
-
-  input[type="text"], input[type="tel"], input[type="password"], input[type="datetime-local"], select {
-    width: 100%;
-    height: 46px;
-    padding: 0 14px;
-    border: 1.5px solid var(--line);
-    border-radius: 12px;
-    font-size: 0.94rem;
-    color: var(--text-1);
-    background: #FFFFFF;
-    outline: none;
-    transition: 0.15s;
-    font-family: inherit;
-  }
-
-  input:focus, select:focus {
-    border-color: var(--mint);
-    box-shadow: 0 0 0 3px var(--mint-soft);
-  }
-
-  input:disabled, select:disabled {
-    background: #F1F5F9;
-    color: var(--text-2);
-    cursor: not-allowed;
-  }
-
-  .consent-box {
-    margin-top: 16px;
-    background: #F8FAFC;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 0.84rem;
-    color: var(--text-2);
-  }
-
-  .consent-box label {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--text-1);
-  }
-
-  .consent-box input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    margin-top: 2px;
-    accent-color: var(--mint);
-    flex-shrink: 0;
-  }
-
-  .submit-btn {
-    width: 100%;
-    height: 54px;
-    margin-top: 20px;
-    border: none;
-    border-radius: 14px;
-    background: var(--mint);
-    color: #FFFFFF;
-    font-size: 1.05rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: 0.16s;
-    box-shadow: 0 6px 18px rgba(0, 191, 182, 0.25);
-  }
-
-  .submit-btn:hover {
-    background: var(--mint-dark);
-    transform: translateY(-1px);
-  }
-
-  .submit-btn:disabled {
-    background: #94A3B8;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
-  }
-
-  /* My Vote Lookup Card */
-  .lookup-result-box {
-    margin-top: 20px;
-    background: #F8FAFC;
-    border: 1.5px solid var(--line);
-    border-radius: 16px;
-    padding: 20px;
-  }
-
-  /* Admin / DB Export Bar */
-  .admin-footer {
-    margin-top: 32px;
-    text-align: center;
-    font-size: 0.82rem;
-    color: var(--text-3);
-  }
-
-  .btn-admin {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    color: var(--text-2);
-    padding: 7px 14px;
-    border-radius: 10px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-    margin: 4px;
-  }
-
-  .btn-admin:hover {
-    background: #F8FAFC;
-    color: var(--text-1);
-  }
-
-  /* Modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(16, 20, 24, 0.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    padding: 18px;
-  }
-
-  .modal-backdrop.active {
-    display: flex;
-  }
-
-  .modal-box {
-    background: #FFFFFF;
-    border-radius: 20px;
-    max-width: 840px;
-    width: 100%;
-    max-height: 88vh;
-    overflow-y: auto;
-    padding: 28px;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.25);
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-    font-size: 0.84rem;
-  }
-
-  th, td {
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  th {
-    background: #F8FAFC;
-    font-weight: 700;
-    color: var(--text-2);
-  }
-
-  pre.code-snippet {
-    background: #1E293B;
-    color: #E2E8F0;
-    padding: 14px;
-    border-radius: 10px;
-    font-size: 0.78rem;
-    overflow-x: auto;
-    line-height: 1.5;
-    margin-top: 8px;
-    font-family: monospace;
-  }
+  /* ---------- MODAL ---------- */
+  .modal { position: fixed; inset: 0; z-index: 100; background: rgba(8,8,10,.72); display: none; align-items: center; justify-content: center; padding: 18px; }
+  .modal.active { display: flex; }
+  .modal-box { background: var(--bg-2); border-radius: 30px; max-width: 760px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 26px; border: 2px solid var(--line); }
+  .modal-box h3 { font-family: var(--disp); font-weight: 400; font-size: 1.35rem; margin-bottom: 6px; }
+  .modal-box p.sm { font-size: .84rem; color: var(--muted); margin-bottom: 14px; }
+  .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+  .btn-chip { border: none; border-radius: 999px; padding: 9px 18px; font-weight: 800; font-size: .84rem; cursor: pointer; background: var(--mint); color: var(--bg); }
+  .btn-chip.ghost { background: transparent; border: 1.5px solid var(--line); color: var(--white); }
+  table { width: 100%; border-collapse: collapse; font-size: .8rem; text-align: left; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 700; }
+  .bar { height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .bar i { display: block; height: 100%; background: var(--mint); }
 
   @media (max-width: 640px) {
-    .hero h1 { font-size: 1.45rem; }
     .form-grid { grid-template-columns: 1fr; }
-    .cand-slogan, .cand-desc { padding-left: 0; }
-    .card { padding: 20px 18px; }
+    .card { padding: 22px 18px; border-radius: 26px; }
+    .cand h3 { font-size: 1.9rem; }
+    .stamp { width: 78px; height: 78px; } .stamp strong { font-size: 1.4rem; } .stamp span { display: none; }
+    .lab { width: 72px; font-size: .74rem; }
   }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <div class="hero-inner">
-    <div class="hero-badge">SANGSANGIN GROUP · 전 임직원 결선 투표</div>
-    <h1>상상인그룹 통합앱 이름,<br>여러분의 손으로 직접 뽑아주세요!</h1>
-    <p>338건의 소중한 응모작 중 심의를 거쳐 선정된 최종 5개 후보입니다.<br>가장 마음에 드는 이름 1개에 투표해 주세요.</p>
-    <div class="hero-meta-row">
-      <div class="event-pill">🎁 투표 참여 임직원 중 추첨을 통해 기프티콘을 보내드립니다!</div>
-      <div class="deadline-pill" id="hero-deadline-badge">⏰ 투표 마감: 상시 진행중</div>
+  <div class="deco" aria-hidden="true">
+    <i style="left:6%;top:18px;width:5px;height:54px;background:var(--green);transform:rotate(-24deg)"></i>
+    <i style="right:30%;top:16px;width:5px;height:50px;background:var(--green);transform:rotate(22deg)"></i>
+    <i style="left:62%;top:150px;width:5px;height:40px;background:var(--lime);transform:rotate(-28deg)"></i>
+    <i style="right:5%;top:300px;width:5px;height:50px;background:var(--lime);transform:rotate(34deg)"></i>
+    <i style="right:14%;top:70px;width:11px;height:11px;background:var(--mint)"></i>
+    <i style="left:3%;top:330px;width:10px;height:10px;background:var(--mint)"></i>
+  </div>
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="slogan">
+        <b>직급에 상관없이<br>전원이 의사결정에<br>참여해야 한다.</b>
+        <span>EVERYONE SHOULD TAKE PART IN DECISION-MAKING, REGARDLESS OF RANK</span>
+      </div>
+      <div class="stamp" aria-label="1인 1표"><strong>1인<br>1표</strong><span>ONE VOTE EACH</span></div>
     </div>
+
+    <div class="tagline">
+      <svg width="34" height="26" viewBox="0 0 54 40" fill="#00E02C" aria-hidden="true"><path d="M27 40V26" stroke="#00E02C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M27 28C27 14 17 6 2 6c0 14 10 22 25 22z"/><path d="M27 24c0-11 8-18 25-18 0 13-9 18-25 18z"/></svg>
+      완성보다 속도, 성공보다 시도
+    </div>
+    <h1 class="title">
+      <span class="trow"><span class="t-mint">상상인</span><span class="pill p-out-g">MVC</span></span>
+      <span class="trow"><span class="pill p-fill-m">통합앱</span><span class="pill p-out-m">네이밍</span></span>
+      <span class="trow"><span class="pill p-fill-g">2차 전사투표</span></span>
+      <span class="trow"><span class="pill p-fill-l">12.02<small>(수)</small>—08<small>(화)</small></span></span>
+    </h1>
+
+    <div class="funnel">
+      <span>임직원 응모<span class="n">338건</span></span><span class="ar">▶</span>
+      <span>후보<span class="n">240개</span></span><span class="ar">▶</span>
+      <span class="fin">최종 <span class="n">5개</span></span>
+      <span class="ask">이제, <b>여러분의 한 표</b>로 정해 주세요!</span>
+    </div>
+
+    <div class="phase down" id="phase" role="status">⏳ 투표 상태를 확인하고 있습니다…</div>
   </div>
 </header>
 
-<main class="container">
-  <!-- 상단 탭: 투표하기 vs 내 투표 확인/수정 -->
-  <div class="mode-tabs">
-    <button type="button" class="mode-tab-btn active" id="tab-vote-btn" onclick="switchTab('vote')">🗳️ 결선 투표 참여하기</button>
-    <button type="button" class="mode-tab-btn" id="tab-lookup-btn" onclick="switchTab('lookup')">🔍 내 투표 내역 확인 · 수정</button>
+<main class="wrap">
+  <section class="steps-card" aria-label="투표 방법">
+    <h2>투표는 딱 3단계!</h2>
+    <ol>
+      <li><b>STEP 1</b><span><em>후보 선택</em> 마음에 드는 카드를 클릭</span></li>
+      <li><b>STEP 2</b><span><em>정보 입력</em> 계열사·성함·휴대폰·비밀번호 4자리</span></li>
+      <li><b>STEP 3</b><span><em>투표 완료</em> 기간 내 MY VOTE에서 수정 가능</span></li>
+    </ol>
+  </section>
+
+  <div style="height:22px"></div>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab active" id="tab-vote" role="tab" onclick="switchTab('vote')">🗳️ 투표 참여하기</button>
+    <button type="button" class="tab" id="tab-lookup" role="tab" onclick="switchTab('lookup')">🔍 내 투표 확인 · 수정</button>
   </div>
 
-  <!-- 투표 마감 안내 배너 -->
-  <div class="closed-banner" id="closed-banner">
-    ⛔ 본 결선 투표는 마감되었습니다. 마감 이후에는 신규 투표 및 수정이 불가합니다.
-  </div>
-
-  <!-- =========================================================
-       VIEW 1: 결선 투표 참여 (및 수정 모드)
-  ========================================================== -->
+  <!-- VIEW: 투표 -->
   <div id="view-vote">
-    <!-- 수정 모드 안내 바 -->
-    <div class="edit-mode-banner" id="edit-mode-banner">
-      <div>
-        <strong style="color:var(--mint-dark);">✏️ 투표 내역 수정 모드</strong> — <span id="edit-user-summary"></span>님의 선택 후보를 변경할 수 있습니다.
-      </div>
-      <button type="button" class="btn-admin" style="margin:0;" onclick="cancelEditMode()">수정 취소</button>
+    <div class="notice edit" id="edit-banner">
+      ✏️ <b>투표 내역 수정 모드</b> — <span id="edit-who"></span>님의 선택 후보를 변경할 수 있습니다.
+      <button type="button" class="link-btn" onclick="cancelEdit()">수정 취소</button>
     </div>
 
-    <!-- STEP 1: 최종 5선 후보 선택 -->
     <section class="card">
       <span class="step-label">STEP 01 · 후보 선택</span>
-      <h2 class="card-title">최종 결선 후보 5선 중 1개를 선택해 주세요</h2>
-      <p class="card-sub">후보 카드를 클릭하면 선택됩니다. (연락처 기준 1인 1표 참여 가능)</p>
-
-      <div class="cand-list" id="cand-list"></div>
+      <h2 class="card-title">최종 후보 5개 중 1개를 선택해 주세요</h2>
+      <p class="card-sub">카드를 클릭하면 선택됩니다. 휴대폰 번호 기준 1인 1표입니다.</p>
+      <div class="cands" id="cands" role="radiogroup" aria-label="최종 후보"></div>
     </section>
 
-    <!-- STEP 2: 임직원 정보 및 비밀번호 4자리 입력 -->
     <section class="card">
-      <span class="step-label">STEP 02 · 참여자 정보 및 비밀번호 설정</span>
-      <h2 class="card-title">기프티콘 발송 및 내역 조회용 정보를 입력해 주세요</h2>
-      <p class="card-sub">설정한 숫자 4자리 비밀번호로 투표 기간 내 본인의 투표 내역을 조회하고 수정할 수 있습니다.</p>
-
-      <form id="vote-form" onsubmit="submitVote(event)">
+      <span class="step-label">STEP 02 · 참여자 정보</span>
+      <h2 class="card-title">기프티콘 발송·내역 조회용 정보를 입력해 주세요</h2>
+      <p class="card-sub">설정한 숫자 4자리 비밀번호로 투표 기간 내 내 투표를 확인하고 수정할 수 있습니다.</p>
+      <form id="vote-form" onsubmit="submitVote(event)" autocomplete="off">
         <div class="form-grid">
-          <div class="form-group">
-            <label for="voter-company">소속 계열사 <span class="req">*</span></label>
-            <select id="voter-company" required>
-              <option value="">계열사를 선택해 주세요</option>
-              <option value="상상인">상상인</option>
-              <option value="상상인저축은행">상상인저축은행</option>
-              <option value="상상인플러스저축은행">상상인플러스저축은행</option>
-              <option value="상상인증권">상상인증권</option>
-              <option value="메디카코리아">메디카코리아</option>
-              <option value="엠아이텍">엠아이텍</option>
-              <option value="바스노바">바스노바</option>
-              <option value="시너지이노베이션">시너지이노베이션</option>
-              <option value="상상인선박기계">상상인선박기계</option>
-              <option value="뉴로바이오젠">뉴로바이오젠</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="voter-name">성함 <span class="req">*</span></label>
-            <input type="text" id="voter-name" placeholder="예: 홍길동" required>
-          </div>
-
-          <div class="form-group">
-            <label for="voter-phone">휴대폰 번호 (기프티콘 수신용) <span class="req">*</span></label>
-            <input type="tel" id="voter-phone" placeholder="예: 010-1234-5678" oninput="formatPhone(this)" maxlength="13" required>
-          </div>
-
-          <div class="form-group">
-            <label for="voter-pin">본인 확인 비밀번호 (숫자 4자리) <span class="req">*</span></label>
-            <input type="password" id="voter-pin" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="숫자 4자리 (예: 1234)" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" required>
-          </div>
+          <div class="fg"><label for="v-company">소속 계열사 <span class="req">*</span></label>
+            <select id="v-company" required></select></div>
+          <div class="fg"><label for="v-name">성함 <span class="req">*</span></label>
+            <input type="text" id="v-name" placeholder="예: 홍길동" maxlength="30" required></div>
+          <div class="fg"><label for="v-phone">휴대폰 번호 (기프티콘 수신용) <span class="req">*</span></label>
+            <input type="tel" id="v-phone" placeholder="010-1234-5678" maxlength="13" inputmode="numeric" required></div>
+          <div class="fg"><label for="v-pin">본인 확인 비밀번호 (숫자 4자리) <span class="req">*</span></label>
+            <input type="password" id="v-pin" inputmode="numeric" maxlength="4" placeholder="예: 1234" required></div>
         </div>
-
-        <div class="consent-box">
-          <label>
-            <input type="checkbox" id="voter-consent" required>
-            <span>[필수] 중복 투표 방지, 투표 내역 조회·수정 및 추첨 기프티콘 발송을 위한 개인정보(계열사, 성함, 연락처) 수집·이용에 동의합니다.</span>
-          </label>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submit-btn">🗳️ 투표 완료하기</button>
+        <div class="consent"><label>
+          <input type="checkbox" id="v-consent" required>
+          <span>[필수] 중복 투표 방지, 투표 내역 조회·수정 및 추첨 기프티콘 발송을 위한 개인정보(계열사, 성함, 연락처) 수집·이용에 동의합니다.</span>
+        </label></div>
+        <button type="submit" class="btn-main" id="submit-btn">🗳️ 투표 완료하기</button>
       </form>
     </section>
   </div>
 
-  <!-- =========================================================
-       VIEW 2: 본인 투표 내역 확인 및 수정
-  ========================================================== -->
-  <div id="view-lookup" style="display:none;">
+  <!-- VIEW: 내 투표 -->
+  <div id="view-lookup" style="display:none">
     <section class="card">
-      <span class="step-label">MY VOTE · 내역 조회 및 수정</span>
-      <h2 class="card-title">본인 투표 내역 확인하기</h2>
-      <p class="card-sub">투표 시 입력한 소속 계열사, 성함, 연락처 및 숫자 4자리 비밀번호를 입력해 주세요.</p>
-
-      <form id="lookup-form" onsubmit="lookupMyVote(event)">
+      <span class="step-label">MY VOTE · 내역 조회·수정</span>
+      <h2 class="card-title">내 투표 확인하기</h2>
+      <p class="card-sub">투표 시 입력한 계열사, 성함, 휴대폰 번호와 숫자 4자리 비밀번호를 입력해 주세요.</p>
+      <form id="lookup-form" onsubmit="lookupVote(event)" autocomplete="off">
         <div class="form-grid">
-          <div class="form-group">
-            <label for="lookup-company">소속 계열사 <span class="req">*</span></label>
-            <select id="lookup-company" required>
-              <option value="">계열사를 선택해 주세요</option>
-              <option value="상상인">상상인</option>
-              <option value="상상인저축은행">상상인저축은행</option>
-              <option value="상상인플러스저축은행">상상인플러스저축은행</option>
-              <option value="상상인증권">상상인증권</option>
-              <option value="메디카코리아">메디카코리아</option>
-              <option value="엠아이텍">엠아이텍</option>
-              <option value="바스노바">바스노바</option>
-              <option value="시너지이노베이션">시너지이노베이션</option>
-              <option value="상상인선박기계">상상인선박기계</option>
-              <option value="뉴로바이오젠">뉴로바이오젠</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="lookup-name">성함 <span class="req">*</span></label>
-            <input type="text" id="lookup-name" placeholder="예: 홍길동" required>
-          </div>
-
-          <div class="form-group">
-            <label for="lookup-phone">휴대폰 번호 <span class="req">*</span></label>
-            <input type="tel" id="lookup-phone" placeholder="예: 010-1234-5678" oninput="formatPhone(this)" maxlength="13" required>
-          </div>
-
-          <div class="form-group">
-            <label for="lookup-pin">본인 비밀번호 (숫자 4자리) <span class="req">*</span></label>
-            <input type="password" id="lookup-pin" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="숫자 4자리 입력" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)" required>
-          </div>
+          <div class="fg"><label for="l-company">소속 계열사 <span class="req">*</span></label>
+            <select id="l-company" required></select></div>
+          <div class="fg"><label for="l-name">성함 <span class="req">*</span></label>
+            <input type="text" id="l-name" placeholder="예: 홍길동" maxlength="30" required></div>
+          <div class="fg"><label for="l-phone">휴대폰 번호 <span class="req">*</span></label>
+            <input type="tel" id="l-phone" placeholder="010-1234-5678" maxlength="13" inputmode="numeric" required></div>
+          <div class="fg"><label for="l-pin">비밀번호 (숫자 4자리) <span class="req">*</span></label>
+            <input type="password" id="l-pin" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" required></div>
         </div>
-
-        <button type="submit" class="submit-btn" style="background:var(--navy); box-shadow:none;">🔍 내 투표 내역 조회하기</button>
+        <button type="submit" class="btn-main btn-sub" id="lookup-btn">🔍 내 투표 조회하기</button>
       </form>
-
-      <div id="lookup-result-area" style="display:none;"></div>
+      <div id="lookup-result"></div>
     </section>
   </div>
-
-  <!-- 담당자용 관리 영역 (실시간 득표율 공개 화면 제거됨, 관리자 모달에서만 득표 집계 확인) -->
-  <footer class="admin-footer">
-    <p>상상인그룹 PR팀 · 통합앱 네이밍 공모전 결선 투표 시스템</p>
-    <div style="margin-top:8px;">
-      <button type="button" class="btn-admin" onclick="openAdminModal()">🔐 PR팀 관리자 집계 · DB 다운로드</button>
-      <button type="button" class="btn-admin" onclick="openConfigModal()">⚙️ 후보 5선 · 마감일시 · 구글 시트 DB 설정</button>
-    </div>
-  </footer>
 </main>
 
-<!-- 담당자 DB 조회 및 득표 집계 모달 -->
-<div class="modal-backdrop" id="admin-modal" onclick="if(event.target===this) closeModal('admin-modal')">
-  <div class="modal-box">
-    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:16px; flex-wrap:wrap; gap:10px;">
-      <div>
-        <h3 style="font-size:1.2rem; font-weight:800;">📊 [관리자 전용] 후보별 득표 현황 및 참여자 DB</h3>
-        <p style="font-size:0.84rem; color:var(--text-2);">임직원 화면에는 득표 현황이 노출되지 않으며, 관리자 메뉴에서만 확인 가능합니다.</p>
-      </div>
-      <button type="button" class="btn-admin" onclick="closeModal('admin-modal')">✕ 닫기</button>
-    </div>
+<section class="band">
+  <div class="wrap">
+    <h2>투표 안내</h2>
+    <div class="line"><span class="lab">투표기간</span><p>2026.12.02(수) ~ 2026.12.08(화) · 최종 후보 5개 전 임직원 투표</p></div>
+    <div class="line"><span class="lab">투표방법</span><p>QR코드 또는 링크로 접속 → 후보 선택 → 정보 입력 → <b>투표 완료</b></p></div>
+    <div class="line"><span class="lab">혜택</span><p>제안자 시상 <b>대상(1명) 50만원 · 최우수(4명) 각 5만원</b><br>투표 참여자 추첨 <b>모바일 커피 기프티콘</b></p></div>
+    <div class="line"><span class="lab">투표자격</span><p>전 임직원 · <b>휴대폰 번호 기준 1인 1표</b></p></div>
+    <div class="line"><span class="lab">결과발표</span><p>12월 중 전사 공지</p></div>
+    <div class="affil"><b>참여 계열사</b>상상인 · 상상인저축은행 · 상상인플러스저축은행 · 상상인증권 · 메디카코리아 · 엠아이텍 · 바스노바 · 시너지이노베이션 · 상상인선박기계 · 뉴로바이오젠</div>
+  </div>
+</section>
 
-    <!-- 관리자 전용 후보별 득표 요약 -->
-    <div id="admin-tally-box" style="background:#F8FAFC; border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px;"></div>
+<footer>
+  <div class="wrap">
+    <p>상상인그룹 PR팀 · 통합앱 네이밍 공모전 2차 전사투표</p>
+    <button type="button" class="admin-btn" onclick="openAdmin()">🔐 관리자</button>
+  </div>
+</footer>
 
-    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-      <button type="button" class="btn-admin" style="background:var(--mint); color:#fff; border:none;" onclick="downloadCSV()">📥 전체 투표 DB 엑셀(CSV) 다운로드</button>
-      <button type="button" class="btn-admin" style="background:var(--navy); color:#fff; border:none;" onclick="drawRandomWinners()">🎁 기프티콘 당첨자 랜덤 추첨</button>
-      <button type="button" class="btn-admin" style="color:var(--danger);" onclick="resetDB()">🗑️ 로컬 DB 초기화</button>
-    </div>
-
-    <div id="winner-banner" style="display:none; background:var(--mint-soft); border:1px solid var(--mint-border); border-radius:12px; padding:14px 16px; margin-bottom:16px; font-size:0.9rem;"></div>
-
-    <div style="overflow-x:auto; border:1px solid var(--line); border-radius:12px;">
-      <table>
-        <thead>
-          <tr>
-            <th>No</th>
-            <th>참여/수정일시</th>
-            <th>선택 후보</th>
-            <th>계열사</th>
-            <th>성함</th>
-            <th>연락처</th>
-          </tr>
-        </thead>
-        <tbody id="admin-db-tbody"></tbody>
-      </table>
-    </div>
+<!-- 결과 안내 모달 -->
+<div class="modal" id="dialog" onclick="if(event.target===this)closeModal('dialog')">
+  <div class="modal-box" style="max-width:460px">
+    <h3 id="dialog-title"></h3>
+    <p class="sm" id="dialog-body" style="color:var(--white);font-size:.92rem"></p>
+    <div class="modal-actions"><button type="button" class="btn-chip" onclick="closeModal('dialog')">확인</button></div>
   </div>
 </div>
 
-<!-- 관리자 설정 모달 (마감일시 + 구글 시트 DB + 후보 5선 편집) -->
-<div class="modal-backdrop" id="config-modal" onclick="if(event.target===this) closeModal('config-modal')">
+<!-- 관리자 모달 -->
+<div class="modal" id="admin-modal" onclick="if(event.target===this)closeModal('admin-modal')">
   <div class="modal-box">
-    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid var(--line); margin-bottom:16px;">
-      <h3 style="font-size:1.2rem; font-weight:800;">⚙️ 관리자 설정 (마감 기한 · 구글 시트 DB · 후보 5선)</h3>
-      <button type="button" class="btn-admin" onclick="closeModal('config-modal')">✕ 닫기</button>
+    <h3>📊 관리자 전용 · 득표 현황</h3>
+    <p class="sm">득표 현황과 참여자 정보는 관리자 토큰을 입력한 경우에만 서버에서 내려받으며, 임직원 화면에는 노출되지 않습니다.</p>
+    <div class="modal-actions" id="admin-login">
+      <input type="password" id="admin-token" placeholder="관리자 토큰" style="max-width:260px;height:44px">
+      <button type="button" class="btn-chip" onclick="loadAdmin()">불러오기</button>
+      <button type="button" class="btn-chip ghost" onclick="closeModal('admin-modal')">닫기</button>
     </div>
-
-    <!-- 1. 투표 마감 기간 설정 -->
-    <div style="background:#F8FAFC; padding:18px; border-radius:14px; border:1px solid var(--line); margin-bottom:18px;">
-      <strong style="display:block; font-size:0.95rem; color:var(--navy); margin-bottom:6px;">1단계. 투표 마감 일시 설정</strong>
-      <p style="font-size:0.83rem; color:var(--text-2); margin-bottom:10px;">
-        설정한 마감 시간이 지나면 자동으로 신규 투표 및 내역 수정이 차단됩니다. (비워두면 상시 진행)
-      </p>
-      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <input type="datetime-local" id="deadline-input" style="max-width:260px;">
-        <button type="button" class="btn-admin" style="margin:0; height:46px;" onclick="document.getElementById('deadline-input').value=''">마감 해제(상시)</button>
+    <div id="admin-body" style="display:none">
+      <div id="admin-tally" style="background:var(--bg);border-radius:20px;padding:16px;margin-bottom:14px"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-chip" onclick="downloadCSV()">📥 DB 다운로드(CSV)</button>
+        <button type="button" class="btn-chip" onclick="drawWinners()">🎁 기프티콘 추첨</button>
+        <button type="button" class="btn-chip ghost" onclick="closeModal('admin-modal')">닫기</button>
       </div>
+      <div id="winners" style="display:none;background:rgba(0,255,215,.1);border:1.5px solid rgba(0,255,215,.5);border-radius:16px;padding:14px;margin-bottom:14px;font-size:.88rem"></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>No</th><th>참여일시</th><th>후보</th><th>계열사</th><th>성함</th><th>연락처</th></tr></thead><tbody id="admin-tbody"></tbody></table></div>
     </div>
-
-    <!-- 2. Google Sheets 웹 앱 URL 연동 -->
-    <div style="background:#F8FAFC; padding:18px; border-radius:14px; border:1px solid var(--line); margin-bottom:18px;">
-      <strong style="display:block; font-size:0.95rem; color:var(--navy); margin-bottom:6px;">2단계. Google Sheets 웹 앱(Apps Script) URL 연동</strong>
-      <p style="font-size:0.83rem; color:var(--text-2); margin-bottom:10px;">
-        비밀번호 저장 및 투표 수정을 지원하는 최신 Apps Script 코드를 구글 시트에 배포한 뒤 URL을 입력하세요.
-      </p>
-      <div style="display:flex; gap:8px; margin-bottom:10px;">
-        <input type="text" id="webhook-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec" style="flex:1;">
-        <button type="button" class="btn-admin" style="background:var(--navy); color:#fff; border:none; height:46px; margin:0;" onclick="testWebhookConnection()">🔌 연결 테스트</button>
-      </div>
-      <div id="webhook-test-msg" style="font-size:0.82rem; font-weight:700; margin-bottom:8px;"></div>
-
-      <details style="margin-top:8px;">
-        <summary style="cursor:pointer; font-size:0.84rem; font-weight:700; color:var(--mint-dark);">📋 구글 시트 Apps Script 코드 보기 (비밀번호·수정 지원 버전)</summary>
-        <pre class="code-snippet" id="gas-code-block">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["참여일시", "후보ID", "선택후보", "계열사", "성함", "연락처", "비밀번호"]);
-  }
-  var data = JSON.parse(e.postData.contents);
-  var rows = sheet.getDataRange().getValues();
-  var cleanInput = String(data.phone).replace(/\D/g, "");
-
-  for (var i = 1; i < rows.length; i++) {
-    var rowPhone = String(rows[i][5]).replace(/\D/g, "");
-    if (rowPhone === cleanInput) {
-      if (data.action === "update" && String(rows[i][6]) === String(data.pin)) {
-        sheet.getRange(i + 1, 1, 1, 5).setValues([[data.timestamp, data.candidateId, data.candidateName, data.company, data.name]]);
-        return ContentService.createTextOutput(JSON.stringify({ status: "updated" })).setMimeType(ContentService.MimeType.JSON);
-      }
-      return ContentService.createTextOutput(JSON.stringify({ status: "duplicate" })).setMimeType(ContentService.MimeType.JSON);
-    }
-  }
-  sheet.appendRow([data.timestamp, data.candidateId, data.candidateName, data.company, data.name, data.phone, String(data.pin)]);
-  return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
-}
-
-function doGet(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var rows = sheet.getDataRange().getValues();
-  var result = [];
-  for (var i = 1; i < rows.length; i++) {
-    result.push({
-      timestamp: rows[i][0],
-      candidateId: Number(rows[i][1]),
-      candidateName: rows[i][2],
-      company: rows[i][3],
-      name: rows[i][4],
-      phone: String(rows[i][5]),
-      pin: String(rows[i][6] || "")
-    });
-  }
-  return ContentService.createTextOutput(JSON.stringify({ status: "ok", votes: result })).setMimeType(ContentService.MimeType.JSON);
-}</pre>
-        <button type="button" class="btn-admin" style="margin-top:6px;" onclick="copyGasCode()">📋 Apps Script 코드 복사</button>
-      </details>
-    </div>
-
-    <!-- 3. 최종 5선 후보 문구 편집 -->
-    <div style="margin-bottom:16px;">
-      <strong style="display:block; font-size:0.95rem; color:var(--navy); margin-bottom:10px;">3단계. 최종 5선 후보 문구 편집</strong>
-      <div id="cand-edit-list" style="display:flex; flex-direction:column; gap:10px;"></div>
-    </div>
-
-    <button type="button" class="submit-btn" style="height:48px; margin-top:8px;" onclick="saveConfig()">💾 설정 저장하기</button>
   </div>
 </div>
 
 <script>
-// ★ 전사 배포 시 아래 두 설정값을 채워 저장하면 모든 접속자에게 동일하게 적용됩니다.
-const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyB8H0fmleO-ZJwHxcZkAsN-3svqhQWXBgaeYJWP7G-eiQYB5WZFms7OMLA3uk508outg/exec";
-const DEFAULT_DEADLINE = ""; // 예: "2026-11-25T18:00"
+/* =========================================================
+   설정
+   - 후보 ID(11~15)는 apps-script/Code.gs 의 VALID_IDS 와 동일해야 합니다.
+   - 오픈/마감 시각은 화면 표시용이며, 실제 차단은 서버(Code.gs)에서도 이뤄집니다.
+========================================================= */
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyB8H0fmleO-ZJwHxcZkAsN-3svqhQWXBgaeYJWP7G-eiQYB5WZFms7OMLA3uk508outg/exec";
+const OPEN_AT  = new Date("2026-12-02T00:00:00+09:00");
+const CLOSE_AT = new Date("2026-12-08T23:59:59+09:00");
+const API_VERSION_REQUIRED = 2;
 
-const defaultCandidates = [
-  {
-    id: 1,
-    name: "상상잇 (SangSang IT)",
-    slogan: "사람을 잇고, 생각을 모아, 미래를 열다",
-    desc: "상상인그룹의 '상상'과 사람·조직·서비스를 연결하는 '잇다', 스마트 플랫폼 'IT'를 결합한 이름입니다."
-  },
-  {
-    id: 2,
-    name: "상상온 (Sangsang ON)",
-    slogan: "상상인의 모든 소통과 혜택을 켜다",
-    desc: "그룹명 '상상'과 연결·활성화를 뜻하는 'ON', 따뜻한 '온기(溫)'를 담아 일상의 스위치를 켠다는 의미입니다."
-  },
-  {
-    id: 3,
-    name: "상상모아 (Sangsang MOA)",
-    slogan: "흩어진 사내 서비스와 마음을 한곳에 모아",
-    desc: "먹거리·걷기·칭찬도토리 등 분산된 복지와 소통 채널을 한곳에 모아 시너지를 만든다는 순우리말 결합입니다."
-  },
-  {
-    id: 4,
-    name: "상상링크 (Sangsang Link)",
-    slogan: "계열사와 임직원을 하나로 잇다",
-    desc: "전 계열사 임직원과 사내 서비스를 하나로 연결(Link)해 우리 팀을 넘어 회사의 답을 찾는 플랫폼입니다."
-  },
-  {
-    id: 5,
-    name: "위닝온 (Winning ON)",
-    slogan: "매일의 위닝룰이 켜지는 곳",
-    desc: "상상인그룹의 핵심 행동양식 '위닝룰즈'와 'ON'을 결합해 변화와 도전을 일상에서 실천하는 공간입니다."
-  }
+const COMPANIES = ["상상인","상상인저축은행","상상인플러스저축은행","상상인증권","메디카코리아","엠아이텍","바스노바","시너지이노베이션","상상인선박기계","뉴로바이오젠"];
+
+// proposals(제안 건수) / merged(중복 제안자 통합 의미)는 응모 원본 정리 후 채웁니다. 비워 두면 표시되지 않습니다.
+const CANDIDATES = [
+  { id: 11, cls: "c1", name: "상상잇", sub: "상상잇다", rule: "연결",
+    slogan: "사람을 잇고, 생각을 모아, 미래를 열다.",
+    mean: "사람·생각을 ‘잇다’와 디지털 플랫폼 ‘IT’의 중의적 의미를 모두 담은 이름", proposals: null, merged: "" },
+  { id: 12, cls: "c2", name: "상상온", sub: "상상ON", rule: "도전",
+    slogan: "모든 연결을 켜고, 새로운 가능성을 열다.",
+    mean: "‘상상’에 연결·활성화의 ‘ON’과 온기를 더해 복지·소통·협업으로 확장", proposals: null, merged: "" },
+  { id: 13, cls: "c3", name: "위닝온", sub: "Winning ON", rule: "도전",
+    slogan: "매일의 작은 실천, 성공을 ON!",
+    mean: "앱을 켜는 순간 위닝룰즈를 일상에서 실천한다는 조직문화 이름", proposals: null, merged: "" },
+  { id: 14, cls: "c4", name: "SSYNG", sub: "싱", rule: "연결",
+    slogan: "하나로 연결된 상상인의 힘",
+    mean: "그룹 이니셜(SSI)·동기화(SYNC)·진행형(ING)을 결합한 영문 이름", proposals: null, merged: "" },
+  { id: 15, cls: "c5", name: "상상숲", sub: "", rule: "연결",
+    slogan: "한 그루씩 심은 상상이 모여, 우리 모두의 숲이 됩니다.",
+    mean: "구성원의 작은 실천과 칭찬이 쌓여 공동체를 이룬다는 의미", proposals: null, merged: "" }
 ];
+const NUMS = ["①","②","③","④","⑤"];
 
-let voteCandidates = JSON.parse(localStorage.getItem('ssi_vote_candidates_v3')) || defaultCandidates;
-let voteDB = JSON.parse(localStorage.getItem('ssi_vote_db_v3')) || [];
-let webhookUrl = localStorage.getItem('ssi_vote_webhook_v3') || DEFAULT_WEBHOOK_URL;
-let voteDeadline = localStorage.getItem('ssi_vote_deadline_v3') || DEFAULT_DEADLINE;
+/* ---------- 상태 ---------- */
+let selectedId = null;
+let serverState = "checking";   // checking | ready | outdated | offline
+let editCreds = null;           // 수정 모드: {company,name,phone,pin}
+let adminToken = "";
+let adminVotes = [];
 
-let selectedCandId = null;
-let editingPhoneDigits = null; // 수정 중인 사용자의 연락처(숫자만)
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+const digits = s => String(s || "").replace(/\D/g, "");
 
-function isVotingClosed() {
-  if (!voteDeadline) return false;
-  const end = new Date(voteDeadline);
-  if (isNaN(end.getTime())) return false;
-  return new Date() > end;
+function phase() {
+  const t = new Date();
+  if (t < OPEN_AT) return "before";
+  if (t > CLOSE_AT) return "closed";
+  return "open";
 }
+function canVote() { return phase() === "open" && serverState === "ready"; }
 
-function updateDeadlineUI() {
-  const badge = document.getElementById('hero-deadline-badge');
-  const closedBanner = document.getElementById('closed-banner');
-  const submitBtn = document.getElementById('submit-btn');
-
-  if (!voteDeadline) {
-    badge.innerText = '⏰ 투표 기간: 상시 진행중';
-    closedBanner.style.display = 'none';
-    submitBtn.disabled = false;
-    return;
-  }
-
-  const end = new Date(voteDeadline);
-  const formatted = end.toLocaleString('ko-KR', {
-    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+/* ---------- 서버 통신 ---------- */
+async function api(payload) {
+  const res = await fetch(WEBHOOK_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
   });
+  return await res.json();
+}
+async function pingServer() {
+  try {
+    const res = await fetch(WEBHOOK_URL + "?ping=1");
+    const j = await res.json();
+    serverState = (j && j.status === "ok" && Number(j.version) >= API_VERSION_REQUIRED) ? "ready" : "outdated";
+  } catch (e) { serverState = "offline"; }
+  renderStatus();
+}
 
-  if (isVotingClosed()) {
-    badge.innerText = `⛔ 투표 마감 (${formatted} 종료)`;
-    closedBanner.style.display = 'block';
-    submitBtn.disabled = true;
-    submitBtn.innerText = '⛔ 투표가 마감되었습니다';
+/* ---------- 상태 표시 ---------- */
+function fmtKST(d) { return `${d.getMonth()+1}.${String(d.getDate()).padStart(2,"0")}`; }
+function renderStatus() {
+  const el = $("phase"), btn = $("submit-btn");
+  const p = phase();
+  let cls = "down", html = "", btnText = editCreds ? "✏️ 선택한 후보로 수정 완료" : "🗳️ 투표 완료하기", disabled = false;
+
+  if (p === "before") {
+    const days = Math.ceil((OPEN_AT - new Date()) / 86400000);
+    cls = "before"; html = `<span class="dday">D-${days}</span> 투표 오픈 예정 · 12.02(수) 00:00부터 참여할 수 있습니다`;
+    btnText = "12.02(수) 오픈 예정"; disabled = true;
+  } else if (p === "closed") {
+    cls = "closed"; html = "⛔ 투표가 마감되었습니다. 참여해 주셔서 감사합니다.";
+    btnText = "⛔ 투표가 마감되었습니다"; disabled = true;
+  } else if (serverState === "ready") {
+    const left = Math.max(0, Math.ceil((CLOSE_AT - new Date()) / 86400000));
+    cls = "open"; html = `🟢 투표 진행 중 · 12.08(화) 23:59 마감${left <= 1 ? " (오늘이 마지막 날!)" : ` · D-${left}`}`;
+  } else if (serverState === "checking") {
+    html = "⏳ 투표 상태를 확인하고 있습니다…"; disabled = true;
+  } else if (serverState === "outdated") {
+    html = "🛠️ 투표 시스템 점검 중입니다. 잠시 후 다시 접속해 주세요."; btnText = "투표 준비 중"; disabled = true;
   } else {
-    badge.innerText = `⏰ 투표 마감: ${formatted} 까지`;
-    closedBanner.style.display = 'none';
-    submitBtn.disabled = false;
-    submitBtn.innerText = editingPhoneDigits ? '✏️ 선택한 후보로 수정 완료하기' : '🗳️ 투표 완료하기';
+    html = "📡 연결이 원활하지 않습니다. 네트워크 확인 후 새로고침해 주세요."; btnText = "연결 확인 중"; disabled = true;
   }
-}
-
-function switchTab(tab) {
-  const voteView = document.getElementById('view-vote');
-  const lookupView = document.getElementById('view-lookup');
-  const btnVote = document.getElementById('tab-vote-btn');
-  const btnLookup = document.getElementById('tab-lookup-btn');
-
-  if (tab === 'vote') {
-    voteView.style.display = 'block';
-    lookupView.style.display = 'none';
-    btnVote.classList.add('active');
-    btnLookup.classList.remove('active');
-  } else {
-    voteView.style.display = 'none';
-    lookupView.style.display = 'block';
-    btnVote.classList.remove('active');
-    btnLookup.classList.add('active');
-    document.getElementById('lookup-result-area').style.display = 'none';
-  }
-}
-
-function formatPhone(el) {
-  let num = el.value.replace(/\D/g, '');
-  if (num.length <= 3) {
-    el.value = num;
-  } else if (num.length <= 7) {
-    el.value = num.slice(0, 3) + '-' + num.slice(3);
-  } else {
-    el.value = num.slice(0, 3) + '-' + num.slice(3, 7) + '-' + num.slice(7, 11);
-  }
-}
-
-function renderCandidates() {
-  const listEl = document.getElementById('cand-list');
-  listEl.innerHTML = voteCandidates.map((c, idx) => {
-    const isSel = selectedCandId === c.id;
-    return `
-      <div class="cand-option ${isSel ? 'selected' : ''}" onclick="selectCandidate(${c.id})">
-        <div class="cand-top">
-          <div class="radio-circle"></div>
-          <span class="cand-num">후보 ${idx + 1}</span>
-          <span class="cand-name">${c.name}</span>
-        </div>
-        <div class="cand-slogan">“${c.slogan}”</div>
-        <div class="cand-desc">${c.desc}</div>
-      </div>
-    `;
-  }).join('');
-}
-
-function selectCandidate(id) {
-  if (isVotingClosed()) {
-    alert("투표가 마감되어 후보를 선택할 수 없습니다.");
-    return;
-  }
-  selectedCandId = id;
+  el.className = "phase " + cls; el.innerHTML = html;
+  btn.disabled = disabled; btn.textContent = btnText;
   renderCandidates();
 }
 
-async function syncFromServer() {
-  if (!webhookUrl) return;
-  try {
-    const res = await fetch(webhookUrl);
-    const json = await res.json();
-    if (json && json.status === 'ok' && Array.isArray(json.votes)) {
-      voteDB = json.votes;
-      localStorage.setItem('ssi_vote_db_v3', JSON.stringify(voteDB));
-    }
-  } catch (err) {
-    console.warn('서버 동기화 참고:', err);
-  }
+/* ---------- 후보 ---------- */
+function renderCandidates() {
+  const interactive = phase() === "open";
+  $("cands").innerHTML = CANDIDATES.map((c, i) => {
+    const sel = selectedId === c.id;
+    const chip = c.proposals ? `<span class="rule" style="right:auto;position:static;display:inline-block;margin-left:8px">제안 ${esc(c.proposals)}건</span>` : "";
+    return `
+    <div class="cand ${c.cls} ${sel ? "selected" : ""} ${interactive ? "" : "locked"}" role="radio" aria-checked="${sel}" tabindex="0" data-id="${c.id}">
+      <span class="no">${NUMS[i]}</span>
+      <div class="body">
+        <div class="nm"><h3>${esc(c.name)}</h3>${c.sub ? `<span class="sub">${esc(c.sub)}</span>` : ""}${chip}</div>
+        <p class="slo">“${esc(c.slogan)}”</p>
+        <p class="mean">${esc(c.mean)}</p>
+        ${c.merged ? `<p class="merged"><b>제안자들의 생각</b>${esc(c.merged)}</p>` : ""}
+      </div>
+      <span class="rule">위닝룰 · ${esc(c.rule)}</span>
+      <span class="chosen">✓ 선택됨</span>
+    </div>`;
+  }).join("");
+}
+$("cands").addEventListener("click", e => { const el = e.target.closest(".cand"); if (el) pick(Number(el.dataset.id)); });
+$("cands").addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("cand")) { e.preventDefault(); pick(Number(e.target.dataset.id)); }
+});
+function pick(id) {
+  if (phase() !== "open") { return; }
+  selectedId = id; renderCandidates();
 }
 
+/* ---------- 폼 공통 ---------- */
+function fillCompanies() {
+  const opts = '<option value="">계열사를 선택해 주세요</option>' + COMPANIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  $("v-company").innerHTML = opts; $("l-company").innerHTML = opts;
+}
+function formatPhone(el) {
+  const n = digits(el.value).slice(0, 11);
+  el.value = n.length <= 3 ? n : n.length <= 7 ? `${n.slice(0,3)}-${n.slice(3)}` : `${n.slice(0,3)}-${n.slice(3,7)}-${n.slice(7)}`;
+}
+["v-phone","l-phone"].forEach(id => $(id).addEventListener("input", e => formatPhone(e.target)));
+["v-pin","l-pin"].forEach(id => $(id).addEventListener("input", e => { e.target.value = digits(e.target.value).slice(0, 4); }));
+
+function dialog(title, body) { $("dialog-title").textContent = title; $("dialog-body").innerText = body; $("dialog").classList.add("active"); }
+function closeModal(id) { $(id).classList.remove("active"); }
+function switchTab(t) {
+  $("view-vote").style.display = t === "vote" ? "" : "none";
+  $("view-lookup").style.display = t === "lookup" ? "" : "none";
+  $("tab-vote").classList.toggle("active", t === "vote");
+  $("tab-lookup").classList.toggle("active", t === "lookup");
+}
+
+/* ---------- 투표 ---------- */
+const MSG = {
+  duplicate: ["이미 투표하셨어요", "해당 휴대폰 번호로 이미 투표에 참여하셨습니다. (1인 1표)\n후보 변경은 [내 투표 확인 · 수정] 탭에서 할 수 있습니다."],
+  notopen: ["아직 투표 오픈 전입니다", "12.02(수) 00:00부터 참여할 수 있습니다."],
+  closed: ["투표가 마감되었습니다", "참여해 주셔서 감사합니다."],
+  invalid: ["입력 내용을 확인해 주세요", "계열사, 성함, 휴대폰 번호(10~11자리), 비밀번호(숫자 4자리)를 다시 확인해 주세요."],
+  error: ["잠시 문제가 생겼어요", "잠시 후 다시 시도해 주세요. 계속되면 PR팀으로 문의해 주세요."]
+};
 async function submitVote(e) {
   e.preventDefault();
-  if (isVotingClosed()) {
-    alert("투표가 마감되었습니다.");
-    return;
-  }
-  if (!selectedCandId) {
-    alert("투표하실 후보 1개를 먼저 선택해 주세요.");
-    document.getElementById('cand-list').scrollIntoView({ behavior: 'smooth' });
-    return;
-  }
+  if (!canVote()) return;
+  if (!selectedId) { dialog("후보를 먼저 선택해 주세요", "투표할 후보 1개를 선택해 주세요."); $("cands").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  const chosen = CANDIDATES.find(c => c.id === selectedId);
+  const company = $("v-company").value, name = $("v-name").value.trim(), phone = digits($("v-phone").value), pin = $("v-pin").value;
+  if (phone.length < 10) { dialog("휴대폰 번호를 확인해 주세요", "정확한 휴대폰 번호를 입력해 주세요."); return; }
+  if (!/^\d{4}$/.test(pin)) { dialog("비밀번호를 확인해 주세요", "비밀번호는 숫자 4자리입니다."); return; }
 
-  const company = document.getElementById('voter-company').value.trim();
-  const name = document.getElementById('voter-name').value.trim();
-  const phone = document.getElementById('voter-phone').value.trim();
-  const pin = document.getElementById('voter-pin').value.trim();
-  const phoneDigits = phone.replace(/\D/g, '');
-
-  if (phoneDigits.length < 10) {
-    alert("정확한 휴대폰 번호를 입력해 주세요.");
-    document.getElementById('voter-phone').focus();
-    return;
-  }
-  if (!/^\d{4}$/.test(pin)) {
-    alert("본인 확인용 비밀번호는 숫자 4자리로 입력해 주세요.");
-    document.getElementById('voter-pin').focus();
-    return;
-  }
-
-  const btn = document.getElementById('submit-btn');
-  btn.disabled = true;
-  btn.innerText = "처리 중...";
-
-  // 최신 서버 DB 동기화 후 중복 여부 재확인
-  await syncFromServer();
-
-  const pickedCand = voteCandidates.find(c => c.id === selectedCandId);
-  const nowStr = new Date().toLocaleString('ko-KR');
-
-  // 수정 모드인 경우
-  if (editingPhoneDigits) {
-    const idx = voteDB.findIndex(v => String(v.phone).replace(/\D/g, '') === editingPhoneDigits);
-    if (idx === -1) {
-      alert("기존 투표 내역을 찾을 수 없습니다.");
-      cancelEditMode();
-      btn.disabled = false;
-      return;
-    }
-    voteDB[idx].candidateId = pickedCand.id;
-    voteDB[idx].candidateName = pickedCand.name;
-    voteDB[idx].timestamp = nowStr + " (수정)";
-    localStorage.setItem('ssi_vote_db_v3', JSON.stringify(voteDB));
-
-    if (webhookUrl) {
-      try {
-        await fetch(webhookUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'update',
-            timestamp: voteDB[idx].timestamp,
-            candidateId: pickedCand.id,
-            candidateName: pickedCand.name,
-            company: company,
-            name: name,
-            phone: phone,
-            pin: pin
-          })
-        });
-      } catch (err) { console.warn(err); }
-    }
-
-    alert(`✅ [${pickedCand.name}](으)로 투표 내역이 수정되었습니다.`);
-    cancelEditMode();
-    return;
-  }
-
-  // 신규 투표 시 연락처 기준 중복 체크
-  const existing = voteDB.find(v => String(v.phone).replace(/\D/g, '') === phoneDigits);
-  if (existing) {
-    alert("⚠️ 이미 해당 연락처로 투표에 참여하셨습니다. (1인 1표 제한)\n\n선택 내역 확인이나 후보 변경을 원하시면 상단 [내 투표 내역 확인 · 수정] 탭을 이용해 주세요.");
-    btn.disabled = false;
-    btn.innerText = "🗳️ 투표 완료하기";
-    return;
-  }
-
-  const record = {
-    action: 'create',
-    id: Date.now(),
-    timestamp: nowStr,
-    candidateId: pickedCand.id,
-    candidateName: pickedCand.name,
-    company: company,
-    name: name,
-    phone: phone,
-    pin: pin
-  };
-
-  voteDB.push(record);
-  localStorage.setItem('ssi_vote_db_v3', JSON.stringify(voteDB));
-
-  if (webhookUrl) {
-    try {
-      await fetch(webhookUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(record)
-      });
-    } catch (err) { console.warn(err); }
-  }
-
-  alert(`🎉 [${pickedCand.name}]에 소중한 한 표가 완료되었습니다!\n\n기프티콘 추첨 이벤트에 자동 응모되었으며, 상단 [내 투표 내역 확인 · 수정] 탭에서 설정하신 비밀번호 4자리로 내역을 확인하실 수 있습니다.`);
-
-  document.getElementById('vote-form').reset();
-  selectedCandId = null;
-  btn.disabled = false;
-  btn.innerText = "🗳️ 투표 완료하기";
-  renderCandidates();
-}
-
-// 본인 투표 내역 조회
-async function lookupMyVote(e) {
-  e.preventDefault();
-  const company = document.getElementById('lookup-company').value.trim();
-  const name = document.getElementById('lookup-name').value.trim();
-  const phone = document.getElementById('lookup-phone').value.trim();
-  const pin = document.getElementById('lookup-pin').value.trim();
-  const phoneDigits = phone.replace(/\D/g, '');
-
-  await syncFromServer();
-
-  const found = voteDB.find(v =>
-    v.company === company &&
-    v.name === name &&
-    String(v.phone).replace(/\D/g, '') === phoneDigits
-  );
-
-  const area = document.getElementById('lookup-result-area');
-  area.style.display = 'block';
-
-  if (!found) {
-    area.innerHTML = `
-      <div class="lookup-result-box" style="border-color:#FECACA; background:#FEF2F2; color:#991B1B;">
-        <strong>일치하는 투표 내역이 없습니다.</strong>
-        <p style="font-size:0.86rem; margin-top:4px;">입력하신 소속 계열사, 성함, 연락처를 다시 한번 확인해 주세요.</p>
-      </div>
-    `;
-    return;
-  }
-
-  if (found.pin && String(found.pin) !== String(pin)) {
-    area.innerHTML = `
-      <div class="lookup-result-box" style="border-color:#FECACA; background:#FEF2F2; color:#991B1B;">
-        <strong>비밀번호(숫자 4자리)가 일치하지 않습니다.</strong>
-        <p style="font-size:0.86rem; margin-top:4px;">투표 참여 시 설정하신 숫자 4자리 비밀번호를 정확히 입력해 주세요.</p>
-      </div>
-    `;
-    return;
-  }
-
-  const closed = isVotingClosed();
-  area.innerHTML = `
-    <div class="lookup-result-box" style="border-color:var(--mint-border); background:var(--mint-soft);">
-      <div style="font-size:0.82rem; font-weight:800; color:var(--mint-dark); margin-bottom:6px;">✅ 본인 인증 및 투표 내역 확인 완료</div>
-      <div style="font-size:1.05rem; font-weight:800; color:var(--navy); margin-bottom:8px;">
-        선택하신 후보: <span style="color:var(--mint-dark);">${found.candidateName}</span>
-      </div>
-      <div style="font-size:0.86rem; color:var(--text-2); line-height:1.6;">
-        • 참여자: <b>${found.company} / ${found.name}</b> (${found.phone})<br>
-        • 참여(수정) 일시: ${found.timestamp}
-      </div>
-      ${closed
-        ? `<div style="margin-top:12px; font-size:0.84rem; font-weight:700; color:var(--danger);">※ 투표 기간이 마감되어 더 이상 수정할 수 없습니다.</div>`
-        : `<button type="button" class="submit-btn" style="height:44px; margin-top:14px; font-size:0.95rem;" onclick="enterEditMode('${phoneDigits}')">✏️ 선택한 후보 수정하기</button>`
-      }
-    </div>
-  `;
-}
-
-function enterEditMode(phoneDigits) {
-  if (isVotingClosed()) {
-    alert("투표 기간이 마감되어 수정할 수 없습니다.");
-    return;
-  }
-  const found = voteDB.find(v => String(v.phone).replace(/\D/g, '') === phoneDigits);
-  if (!found) return;
-
-  editingPhoneDigits = phoneDigits;
-  selectedCandId = Number(found.candidateId);
-
-  switchTab('vote');
-  renderCandidates();
-
-  document.getElementById('edit-mode-banner').style.display = 'flex';
-  document.getElementById('edit-user-summary').innerText = `${found.company} ${found.name} (${found.phone})`;
-
-  const compEl = document.getElementById('voter-company');
-  const nameEl = document.getElementById('voter-name');
-  const phoneEl = document.getElementById('voter-phone');
-  const pinEl = document.getElementById('voter-pin');
-
-  compEl.value = found.company;
-  nameEl.value = found.name;
-  phoneEl.value = found.phone;
-  pinEl.value = found.pin || '';
-  document.getElementById('voter-consent').checked = true;
-
-  compEl.disabled = true;
-  nameEl.disabled = true;
-  phoneEl.disabled = true;
-  pinEl.disabled = true;
-
-  updateDeadlineUI();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function cancelEditMode() {
-  editingPhoneDigits = null;
-  selectedCandId = null;
-
-  document.getElementById('edit-mode-banner').style.display = 'none';
-  document.getElementById('vote-form').reset();
-
-  document.getElementById('voter-company').disabled = false;
-  document.getElementById('voter-name').disabled = false;
-  document.getElementById('voter-phone').disabled = false;
-  document.getElementById('voter-pin').disabled = false;
-
-  renderCandidates();
-  updateDeadlineUI();
-}
-
-// 관리자 전용 집계 & DB 조회 모달
-async function openAdminModal() {
-  const pass = prompt("PR팀 관리자 비밀번호를 입력하세요 (기본: ssi2026)");
-  if (pass !== "ssi2026" && pass !== "1234") {
-    if (pass !== null) alert("비밀번호가 일치하지 않습니다.");
-    return;
-  }
-  await syncFromServer();
-  renderAdminTally();
-  renderAdminTable();
-  document.getElementById('admin-modal').classList.add('active');
-}
-
-function renderAdminTally() {
-  const total = voteDB.length;
-  const counts = {};
-  voteCandidates.forEach(c => counts[c.id] = 0);
-  voteDB.forEach(v => {
-    const cid = Number(v.candidateId);
-    if (counts[cid] !== undefined) counts[cid]++;
-  });
-
-  const box = document.getElementById('admin-tally-box');
-  box.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <strong style="font-size:0.95rem; color:var(--navy);">후보별 실시간 득표 집계 (관리자 전용)</strong>
-      <span style="font-weight:800; color:var(--mint-dark);">총 ${total}명 참여</span>
-    </div>
-    ${voteCandidates.map((c, idx) => {
-      const cnt = counts[c.id] || 0;
-      const pct = total > 0 ? ((cnt / total) * 100).toFixed(1) : "0.0";
-      return `
-        <div style="margin-bottom:8px;">
-          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:3px;">
-            <span><b>${idx + 1}. ${c.name}</b></span>
-            <span><b>${cnt}표</b> (${pct}%)</span>
-          </div>
-          <div style="height:8px; background:#E2E8F0; border-radius:999px; overflow:hidden;">
-            <div style="height:100%; width:${pct}%; background:var(--mint);"></div>
-          </div>
-        </div>
-      `;
-    }).join('')}
-  `;
-}
-
-function renderAdminTable() {
-  const tbody = document.getElementById('admin-db-tbody');
-  if (voteDB.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-3);">아직 누적된 투표 내역이 없습니다.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = [...voteDB].reverse().map((v, idx) => `
-    <tr>
-      <td>${voteDB.length - idx}</td>
-      <td>${v.timestamp}</td>
-      <td><b>${v.candidateName}</b></td>
-      <td>${v.company}</td>
-      <td>${v.name}</td>
-      <td>${v.phone}</td>
-    </tr>
-  `).join('');
-}
-
-function downloadCSV() {
-  if (voteDB.length === 0) {
-    alert("다운로드할 투표 데이터가 없습니다.");
-    return;
-  }
-  const headers = ["번호", "참여일시", "선택후보", "계열사", "성함", "연락처"];
-  const rows = voteDB.map((v, i) => [
-    i + 1,
-    `"${v.timestamp}"`,
-    `"${v.candidateName}"`,
-    `"${v.company}"`,
-    `"${v.name}"`,
-    `"${v.phone}"`
-  ].join(","));
-
-  const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
-  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `상상인그룹_통합앱_네이밍_결선투표_DB_${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function drawRandomWinners() {
-  if (voteDB.length === 0) {
-    alert("추첨할 참여자 데이터가 없습니다.");
-    return;
-  }
-  const countStr = prompt(`현재 총 ${voteDB.length}명이 참여했습니다. 몇 명을 추첨할까요?`, Math.min(5, voteDB.length));
-  const n = parseInt(countStr, 10);
-  if (isNaN(n) || n <= 0) return;
-
-  const shuffled = [...voteDB].sort(() => Math.random() - 0.5);
-  const winners = shuffled.slice(0, Math.min(n, voteDB.length));
-  const banner = document.getElementById('winner-banner');
-  banner.style.display = 'block';
-  banner.innerHTML = `
-    <strong style="color:var(--navy); display:block; margin-bottom:6px;">🎉 기프티콘 당첨자 추첨 결과 (${winners.length}명)</strong>
-    ${winners.map((w, i) => `<div>${i+1}. <b>${w.company} · ${w.name}</b> (${w.phone}) — 투표: ${w.candidateName}</div>`).join('')}
-  `;
-}
-
-function resetDB() {
-  if (confirm("누적된 로컬 투표 DB를 모두 삭제하시겠습니까?")) {
-    voteDB = [];
-    localStorage.setItem('ssi_vote_db_v3', JSON.stringify(voteDB));
-    renderAdminTally();
-    renderAdminTable();
-    document.getElementById('winner-banner').style.display = 'none';
-  }
-}
-
-// 관리자 설정 모달 (마감일시 + 구글 시트 DB + 후보 5선)
-function openConfigModal() {
-  const pass = prompt("PR팀 관리자 비밀번호를 입력하세요 (기본: ssi2026)");
-  if (pass !== "ssi2026" && pass !== "1234") {
-    if (pass !== null) alert("비밀번호가 일치하지 않습니다.");
-    return;
-  }
-  document.getElementById('deadline-input').value = voteDeadline;
-  document.getElementById('webhook-url-input').value = webhookUrl;
-  document.getElementById('webhook-test-msg').innerText = '';
-  const listEl = document.getElementById('cand-edit-list');
-  listEl.innerHTML = voteCandidates.map((c, i) => `
-    <div style="border:1px solid var(--line); border-radius:12px; padding:12px; background:#FFFFFF;">
-      <div style="font-size:0.78rem; font-weight:800; color:var(--mint-dark); margin-bottom:6px;">후보 ${i + 1}</div>
-      <input type="text" id="edit-name-${i}" value="${c.name}" placeholder="후보 전체 이름" style="margin-bottom:6px;">
-      <input type="text" id="edit-slogan-${i}" value="${c.slogan}" placeholder="한 줄 슬로건" style="margin-bottom:6px;">
-      <input type="text" id="edit-desc-${i}" value="${c.desc}" placeholder="이름 의미 설명">
-    </div>
-  `).join('');
-  document.getElementById('config-modal').classList.add('active');
-}
-
-async function testWebhookConnection() {
-  const url = document.getElementById('webhook-url-input').value.trim();
-  const msgEl = document.getElementById('webhook-test-msg');
-  if (!url) {
-    msgEl.style.color = 'var(--danger)';
-    msgEl.innerText = '⚠️ 웹 앱 URL을 먼저 입력해 주세요.';
-    return;
-  }
-  msgEl.style.color = 'var(--navy)';
-  msgEl.innerText = '⏳ 연결 확인 중...';
+  const btn = $("submit-btn"); btn.disabled = true; btn.textContent = "처리 중…";
   try {
-    const res = await fetch(url);
-    const json = await res.json();
-    if (json && json.status === 'ok') {
-      msgEl.style.color = 'var(--mint-dark)';
-      msgEl.innerText = `✅ 연결 성공! 현재 구글 시트에 ${json.votes.length}건의 투표가 누적되어 있습니다.`;
+    const payload = { action: editCreds ? "update" : "create", candidateId: chosen.id, candidateName: chosen.name, company, name, phone, pin };
+    const r = await api(payload);
+    if (r.status === "ok") {
+      dialog(`🎉 [${chosen.name}]에 한 표 완료!`, "기프티콘 추첨에 자동 응모되었습니다.\n[내 투표 확인 · 수정] 탭에서 설정한 비밀번호로 내역을 확인할 수 있어요.");
+      $("vote-form").reset(); selectedId = null;
+    } else if (r.status === "updated") {
+      dialog(`✅ [${chosen.name}](으)로 수정되었습니다`, "투표 내역이 변경되었습니다.");
+      cancelEdit();
+    } else if (r.status === "notfound" || r.status === "locked") {
+      dialog(r.status === "locked" ? "잠시 후 다시 시도해 주세요" : "일치하는 내역이 없습니다", r.status === "locked" ? "비밀번호 오류가 반복되어 10분간 조회가 제한됩니다." : "입력 정보를 확인해 주세요.");
     } else {
-      msgEl.style.color = 'var(--danger)';
-      msgEl.innerText = '⚠️ 응답 형식이 올바르지 않습니다. Apps Script 코드를 확인해 주세요.';
+      const m = MSG[r.status] || MSG.error; dialog(m[0], m[1]);
     }
   } catch (err) {
-    msgEl.style.color = 'var(--danger)';
-    msgEl.innerText = '⚠️ 연결 실패: URL 주소와 [모든 사용자(Anyone)] 배포 권한을 확인해 주세요.';
+    dialog(MSG.error[0], MSG.error[1]);
   }
+  renderStatus();
 }
 
-function copyGasCode() {
-  const codeText = document.getElementById('gas-code-block').innerText;
-  navigator.clipboard?.writeText(codeText);
-  alert('구글 Apps Script 코드가 클립보드에 복사되었습니다.');
+/* ---------- 내 투표 조회 · 수정 ---------- */
+async function lookupVote(e) {
+  e.preventDefault();
+  const creds = { company: $("l-company").value, name: $("l-name").value.trim(), phone: digits($("l-phone").value), pin: $("l-pin").value };
+  const area = $("lookup-result"), btn = $("lookup-btn");
+  if (serverState !== "ready") { area.innerHTML = `<div class="result-box err"><b>지금은 조회할 수 없습니다.</b> 잠시 후 다시 시도해 주세요.</div>`; return; }
+  btn.disabled = true; btn.textContent = "조회 중…";
+  try {
+    const r = await api({ action: "lookup", ...creds });
+    if (r.status === "found") {
+      const v = r.vote, editable = phase() === "open";
+      area.innerHTML = `
+        <div class="result-box ok">
+          <div style="font-size:.8rem;font-weight:800;color:var(--mint);margin-bottom:6px">✅ 본인 확인 완료</div>
+          <div style="font-size:1.1rem;font-weight:800;margin-bottom:8px">선택한 후보: <span style="color:var(--lime)">${esc(v.candidateName)}</span></div>
+          <div style="font-size:.86rem;color:var(--muted)">참여자: <b style="color:var(--white)">${esc(v.company)} / ${esc(v.name)}</b> (${esc(v.phone)})<br>참여(수정) 일시: ${esc(v.timestamp)}</div>
+          ${editable ? `<button type="button" class="btn-main btn-sub" style="height:50px;font-size:1.1rem" onclick="enterEdit()">✏️ 선택한 후보 수정하기</button>`
+                     : `<p style="margin-top:12px;font-weight:700;color:var(--danger);font-size:.86rem">※ 투표 기간이 아니어서 수정할 수 없습니다.</p>`}
+        </div>`;
+      editCreds = null; window._found = { ...creds, vote: v };
+    } else if (r.status === "locked") {
+      area.innerHTML = `<div class="result-box err"><b>비밀번호 오류가 반복되었습니다.</b> 10분 후 다시 시도해 주세요.</div>`;
+    } else {
+      area.innerHTML = `<div class="result-box err"><b>일치하는 투표 내역이 없습니다.</b><br><span style="font-size:.84rem">계열사·성함·휴대폰 번호·비밀번호를 다시 확인해 주세요.</span></div>`;
+    }
+  } catch (err) {
+    area.innerHTML = `<div class="result-box err"><b>잠시 문제가 생겼어요.</b> 잠시 후 다시 시도해 주세요.</div>`;
+  }
+  btn.disabled = false; btn.textContent = "🔍 내 투표 조회하기";
+}
+function enterEdit() {
+  const f = window._found; if (!f || phase() !== "open") return;
+  editCreds = { company: f.company, name: f.name, phone: f.phone, pin: f.pin };
+  selectedId = Number(f.vote.candidateId);
+  $("v-company").value = f.company; $("v-name").value = f.name;
+  $("v-phone").value = f.phone; formatPhone($("v-phone")); $("v-pin").value = f.pin; $("v-consent").checked = true;
+  ["v-company","v-name","v-phone","v-pin"].forEach(id => $(id).disabled = true);
+  $("edit-who").textContent = `${f.company} ${f.name}`;
+  $("edit-banner").classList.add("show");
+  switchTab("vote"); renderStatus(); window.scrollTo({ top: $("view-vote").offsetTop - 20, behavior: "smooth" });
+}
+function cancelEdit() {
+  editCreds = null; selectedId = null; window._found = null;
+  $("edit-banner").classList.remove("show"); $("vote-form").reset();
+  ["v-company","v-name","v-phone","v-pin"].forEach(id => $(id).disabled = false);
+  $("lookup-result").innerHTML = ""; renderStatus();
 }
 
-function saveConfig() {
-  voteDeadline = document.getElementById('deadline-input').value.trim();
-  localStorage.setItem('ssi_vote_deadline_v3', voteDeadline);
-
-  webhookUrl = document.getElementById('webhook-url-input').value.trim();
-  localStorage.setItem('ssi_vote_webhook_v3', webhookUrl);
-
-  voteCandidates = voteCandidates.map((c, i) => ({
-    ...c,
-    name: document.getElementById(`edit-name-${i}`).value.trim() || c.name,
-    slogan: document.getElementById(`edit-slogan-${i}`).value.trim() || c.slogan,
-    desc: document.getElementById(`edit-desc-${i}`).value.trim() || c.desc
-  }));
-  localStorage.setItem('ssi_vote_candidates_v3', JSON.stringify(voteCandidates));
-
-  renderCandidates();
-  updateDeadlineUI();
-  if (webhookUrl) syncFromServer();
-  closeModal('config-modal');
-  alert("설정이 저장되었습니다.");
+/* ---------- 관리자 (토큰은 메모리에만 보관, 서버가 검증) ---------- */
+function openAdmin() {
+  $("admin-token").value = ""; $("admin-body").style.display = "none"; $("admin-login").style.display = "flex";
+  $("admin-modal").classList.add("active");
+}
+async function loadAdmin() {
+  const token = $("admin-token").value.trim(); if (!token) return;
+  try {
+    const r = await api({ action: "admin_export", token });
+    if (r.status !== "ok") { dialog("접근할 수 없습니다", "관리자 토큰이 올바르지 않습니다."); return; }
+    adminToken = token; adminVotes = r.votes || [];
+    $("admin-token").value = ""; $("admin-login").style.display = "none"; $("admin-body").style.display = "block";
+    renderAdmin();
+  } catch (e) { dialog(MSG.error[0], MSG.error[1]); }
+}
+function renderAdmin() {
+  const total = adminVotes.length, counts = {};
+  CANDIDATES.forEach(c => counts[c.id] = 0);
+  adminVotes.forEach(v => { if (counts[v.candidateId] !== undefined) counts[v.candidateId]++; });
+  $("admin-tally").innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:10px"><b>후보별 득표</b><b style="color:var(--mint)">총 ${total}명 참여</b></div>` +
+    CANDIDATES.map((c, i) => {
+      const n = counts[c.id], pct = total ? (n / total * 100).toFixed(1) : "0.0";
+      return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:.86rem"><span>${NUMS[i]} <b>${esc(c.name)}</b></span><span><b>${n}표</b> (${pct}%)</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+    }).join("");
+  $("admin-tbody").innerHTML = total ? [...adminVotes].reverse().map((v, i) =>
+    `<tr><td>${total - i}</td><td>${esc(v.timestamp)}</td><td><b>${esc(v.candidateName)}</b></td><td>${esc(v.company)}</td><td>${esc(v.name)}</td><td>${esc(v.phone)}</td></tr>`).join("")
+    : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">아직 투표 내역이 없습니다.</td></tr>`;
+}
+function downloadCSV() {
+  if (!adminVotes.length) { dialog("데이터 없음", "다운로드할 투표 데이터가 없습니다."); return; }
+  const q = s => `"${String(s).replace(/"/g, '""')}"`;
+  const rows = adminVotes.map((v, i) => [i + 1, q(v.timestamp), q(v.candidateName), q(v.company), q(v.name), q(v.phone)].join(","));
+  const blob = new Blob(["﻿" + ["번호,참여일시,선택후보,계열사,성함,연락처", ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = `통합앱_네이밍_2차투표_${new Date().toISOString().slice(0,10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
+}
+function drawWinners() {
+  if (!adminVotes.length) { dialog("데이터 없음", "추첨할 참여자가 없습니다."); return; }
+  const n = parseInt(prompt(`총 ${adminVotes.length}명 참여. 몇 명을 추첨할까요?`, Math.min(30, adminVotes.length)), 10);
+  if (isNaN(n) || n <= 0) return;
+  const arr = [...adminVotes];
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  const w = arr.slice(0, Math.min(n, arr.length)), box = $("winners");
+  box.style.display = "block";
+  box.innerHTML = `<b>🎉 추첨 결과 (${w.length}명)</b><br>` + w.map((x, i) => `${i + 1}. <b>${esc(x.company)} · ${esc(x.name)}</b> (${esc(x.phone)}) — ${esc(x.candidateName)}`).join("<br>");
 }
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove('active');
-}
-
-// 초기 실행
-renderCandidates();
-updateDeadlineUI();
-if (webhookUrl) syncFromServer();
+/* ---------- 시작 ---------- */
+fillCompanies();
+renderStatus();
+pingServer();
+setInterval(renderStatus, 60000);
 </script>
 </body>
 </html>

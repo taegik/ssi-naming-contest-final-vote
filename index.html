@@ -217,6 +217,41 @@
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 
+
+  /* ---------- 휴대폰 목업 (후보 롤링) ---------- */
+  .hero-grid { margin-top: 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .hero-grid .title { margin-top: 0; }
+  .phone-wrap { align-self: center; flex: none; text-align: center; }
+  @media (min-width: 700px) { .hero-grid { flex-direction: row; align-items: center; justify-content: space-between; } }
+  .phone { position: relative; display: block; width: 214px; height: 438px; padding: 9px; border: 0; border-radius: 38px; background: #0c0b0e; cursor: pointer; transform: rotate(4deg);
+    box-shadow: 0 0 0 2px #3D3946, 0 26px 50px rgba(0,0,0,.5), 0 0 70px rgba(0,255,215,.14); transition: transform .25s; }
+  .phone:hover { transform: rotate(2deg) translateY(-3px); }
+  .phone:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+  .phone-screen { position: relative; display: block; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #000; }
+  .notch { position: absolute; z-index: 3; top: 8px; left: 50%; width: 60px; height: 17px; border-radius: 12px; background: #0c0b0e; transform: translateX(-50%); }
+  .track { display: flex; height: 100%; transition: transform .7s cubic-bezier(.65, 0, .25, 1); }
+  .track.nt { transition: none; }
+  .slide { position: relative; flex: none; width: 100%; height: 100%; padding: 40px 16px 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--bg); }
+  .slide.c5 { background: var(--bg); color: var(--white); box-shadow: inset 0 0 0 3px var(--mint); }
+  .sb { position: absolute; top: 12px; left: 20px; right: 20px; display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; }
+  .appicon { width: 62px; height: 62px; border-radius: 18px; background: var(--bg); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+  .slide.c5 .appicon { background: var(--mint); }
+  .s-name { font-size: 2.05rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+  .s-sub { margin-top: 4px; font-size: .72rem; font-weight: 500; opacity: .75; min-height: 1em; }
+  .s-slo { margin-top: 14px; max-width: 158px; font-size: .7rem; line-height: 1.5; font-weight: 500; }
+  .s-no { position: absolute; bottom: 24px; font-size: .68rem; font-weight: 600; background: var(--bg); color: var(--white); border-radius: 999px; padding: 3px 12px; }
+  .slide.c1 .s-no { color: var(--mint); } .slide.c2 .s-no { color: var(--green); } .slide.c3 .s-no { color: var(--lime); }
+  .slide.c5 .s-no { background: var(--mint); color: var(--bg); }
+  .homebar { position: absolute; bottom: 8px; left: 50%; width: 70px; height: 4px; border-radius: 4px; background: rgba(0,0,0,.35); transform: translateX(-50%); }
+  .slide.c5 .homebar { background: rgba(255,255,255,.5); }
+  .slide .appicon, .slide .s-name, .slide .s-sub, .slide .s-slo, .slide .s-no { opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; }
+  .slide.on .appicon { opacity: 1; transform: none; transition-delay: .25s; }
+  .slide.on .s-name { opacity: 1; transform: none; transition-delay: .4s; }
+  .slide.on .s-sub, .slide.on .s-slo { opacity: 1; transform: none; transition-delay: .55s; }
+  .slide.on .s-sub { opacity: .75; }
+  .slide.on .s-no { opacity: 1; transform: none; transition-delay: .65s; }
+  .phone-cap { margin-top: 18px; font-size: .78rem; font-weight: 500; color: var(--muted); }
+
   /* ---------- 가독성 폰트 서식: 전체 고딕, 볼드(700+) 미사용 ---------- */
   body { font-weight: 400; }
   .pill, .t-mint, .cand h3, .stamp strong, .funnel .n, .card-title, .btn-main, .steps-card h2, .band h2, .phase .dday, .modal-box h3 { font-weight: 600; letter-spacing: -.03em; }
@@ -251,12 +286,20 @@
       <svg width="34" height="26" viewBox="0 0 54 40" fill="#00E02C" aria-hidden="true"><path d="M27 40V26" stroke="#00E02C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M27 28C27 14 17 6 2 6c0 14 10 22 25 22z"/><path d="M27 24c0-11 8-18 25-18 0 13-9 18-25 18z"/></svg>
       완성보다 속도, 성공보다 시도
     </div>
-    <h1 class="title">
-      <span class="trow"><span class="t-mint">상상인</span><span class="pill p-out-g">MVC</span></span>
-      <span class="trow"><span class="pill p-fill-m">통합앱</span><span class="pill p-out-m">네이밍</span></span>
-      <span class="trow"><span class="pill p-fill-g">2차 전사투표</span></span>
-      <span class="trow"><span class="pill p-fill-l">12.02<small>(수)</small>—08<small>(화)</small></span></span>
-    </h1>
+    <div class="hero-grid">
+      <h1 class="title">
+        <span class="trow"><span class="t-mint">상상인</span><span class="pill p-out-g">MVC</span></span>
+        <span class="trow"><span class="pill p-fill-m">통합앱</span><span class="pill p-out-m">네이밍</span></span>
+        <span class="trow"><span class="pill p-fill-g">2차 전사투표</span></span>
+        <span class="trow"><span class="pill p-fill-l">12.02<small>(수)</small>—08<small>(화)</small></span></span>
+      </h1>
+      <div class="phone-wrap">
+        <button type="button" class="phone" id="phone" onclick="phoneClick()" aria-label="후보 이름이 돌아가며 보이는 앱 첫 화면 예시. 누르면 지금 보이는 후보를 선택합니다.">
+          <span class="phone-screen"><span class="notch"></span><span class="track" id="phone-track"></span></span>
+        </button>
+        <p class="phone-cap" id="phone-cap"></p>
+      </div>
+    </div>
 
     <div class="funnel">
       <span>임직원 응모<span class="n">338건</span></span><span class="ar">▶</span>
@@ -495,7 +538,7 @@ function renderStatus() {
   }
   el.className = "phase " + cls; el.innerHTML = html;
   btn.disabled = disabled; btn.textContent = btnText;
-  renderCandidates();
+  renderCandidates(); updatePhoneCap();
 }
 
 /* ---------- 후보 ---------- */
@@ -681,8 +724,60 @@ function drawWinners() {
   box.innerHTML = `<b>🎉 추첨 결과 (${w.length}명)</b><br>` + w.map((x, i) => `${i + 1}. <b>${esc(x.company)} · ${esc(x.name)}</b> (${esc(x.phone)}) — ${esc(x.candidateName)}`).join("<br>");
 }
 
+
+/* ---------- 휴대폰 목업: 후보 1~5 롤링 ---------- */
+const LOGO_SVG = (c) => `<svg width="38" height="38" viewBox="0 0 60 60" fill="${c}" aria-hidden="true"><circle cx="19" cy="40" r="13"/><circle cx="42" cy="38" r="9"/><circle cx="35" cy="17" r="11"/></svg>`;
+const ICON_COLOR = { c1: "#00FFD7", c2: "#00E02C", c3: "#DFFF37", c4: "#F7F8F6", c5: "#1C1A20" };
+let phoneIdx = 0, phoneTimer = null, phonePausedUntil = 0;
+const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function renderPhone() {
+  const slideHTML = (c, i) => `
+    <span class="slide ${c.cls}" aria-hidden="true">
+      <span class="sb"><span>9:41</span><span>●●● ▮</span></span>
+      <span class="appicon">${LOGO_SVG(ICON_COLOR[c.cls])}</span>
+      <span class="s-name">${esc(c.name)}</span>
+      <span class="s-sub">${esc(c.sub)}</span>
+      <span class="s-slo">${esc(c.slogan)}</span>
+      <span class="s-no">후보 ${NUMS[i]}</span>
+      <span class="homebar"></span>
+    </span>`;
+  const all = CANDIDATES.map(slideHTML).join("") + slideHTML(CANDIDATES[0], 0);   // 마지막에 1번 복제 → 끊김 없는 반복
+  $("phone-track").innerHTML = all;
+  markOn();
+  if (!REDUCED) phoneTimer = setInterval(phoneTick, 3400);
+  $("phone-track").addEventListener("transitionend", e => {
+    if (e.target !== $("phone-track") || phoneIdx !== CANDIDATES.length) return;
+    const t = $("phone-track"); t.classList.add("nt"); phoneIdx = 0; t.style.transform = "translateX(0)";
+    void t.offsetWidth; t.classList.remove("nt"); markOn();
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) phonePausedUntil = Date.now() + 1200; });
+}
+function markOn() {
+  document.querySelectorAll("#phone-track .slide").forEach((el, i) => el.classList.toggle("on", i === phoneIdx || (phoneIdx === CANDIDATES.length && i === 0) ));
+}
+function phoneGo(i) {
+  phoneIdx = i; $("phone-track").style.transform = `translateX(-${i * 100}%)`; markOn();
+}
+function phoneTick() {
+  if (Date.now() < phonePausedUntil || document.hidden) return;
+  phoneGo(phoneIdx + 1);
+}
+function currentCand() { return CANDIDATES[phoneIdx % CANDIDATES.length]; }
+function phoneClick() {
+  phonePausedUntil = Date.now() + 8000;
+  const c = currentCand();
+  if (phase() === "open") { selectedId = c.id; renderCandidates(); }
+  $("cands").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
+}
+function updatePhoneCap() {
+  const el = $("phone-cap"); if (!el) return;
+  el.textContent = phase() === "open" ? "화면을 누르면 지금 보이는 후보가 선택돼요" : "최종 후보 5개 · 이렇게 보여요";
+}
+
 /* ---------- 시작 ---------- */
 fillCompanies();
+renderPhone();
 renderStatus();
 pingServer();
 setInterval(renderStatus, 60000);

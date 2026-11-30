@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>상상인그룹 통합앱 네이밍 2차 전사투표</title>
 <meta name="description" content="상상인그룹 통합앱 네이밍 최종 후보 5개, 여러분의 한 표로 정해 주세요. 2026.12.02(수) ~ 12.08(화)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
   :root {
@@ -22,7 +19,7 @@
     --white: #F7F8F6;
     --muted: #B4B8C0;
     --danger: #FF6B6B;
-    --disp: 'Black Han Sans', 'Pretendard', sans-serif;
+    --disp: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
     --txt: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -219,6 +216,15 @@
     .lab { width: 72px; font-size: .74rem; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+
+  /* ---------- 가독성 폰트 서식: 전체 고딕, 볼드(700+) 미사용 ---------- */
+  body { font-weight: 400; }
+  .pill, .t-mint, .cand h3, .stamp strong, .funnel .n, .card-title, .btn-main, .steps-card h2, .band h2, .phase .dday, .modal-box h3 { font-weight: 600; letter-spacing: -.03em; }
+  .slogan b, .tagline, .funnel .fin, .phase, .steps-card li b, .step-label, .cand .rule, .cand .chosen, .lab, .cand .slo, .stamp span, th { font-weight: 600; }
+  .funnel, .funnel .ask, .steps-card li, .steps-card li em, .tab, .cand .sub, .fg label, .line p, .line p b, .affil, .affil b, .consent label, .btn-chip, .link-btn { font-weight: 500; }
+  .cand .mean, .card-sub { font-weight: 400; }
+  b, strong { font-weight: 600; }
+  .funnel .ask b, .notice, .cand .no, .admin-btn { font-weight: 600; }
 </style>
 </head>
 <body>

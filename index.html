@@ -260,6 +260,35 @@
   @keyframes lgFloat { 50% { transform: translate(-8%, -10%) scale(1.08); } }
   @media (prefers-reduced-motion: reduce) { .logo .lg-big, .logo .lg-dot { opacity: 1 !important; transform: none !important; animation: none !important; } }
 
+  /* ---------- 추가 기능: 카운트다운 · 생각 팁 · 상세 · 인증 카드 ---------- */
+  .ctd { margin-top: 8px; font-size: .9rem; font-weight: 600; letter-spacing: .01em; }
+  .ctd b { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .cal-btn { margin-top: 10px; border: 1.5px solid var(--line); background: transparent; color: var(--white); border-radius: 999px; padding: 8px 16px; font-weight: 500; font-size: .82rem; cursor: pointer; font-family: inherit; }
+  .cal-btn:hover { border-color: var(--mint); color: var(--mint); }
+  .think { margin: 0 0 16px; background: var(--bg-2); border: 2px solid var(--line); border-radius: 22px; padding: 14px 18px; }
+  .think summary { cursor: pointer; font-weight: 600; font-size: .98rem; list-style: none; display: flex; align-items: center; gap: 8px; }
+  .think summary::-webkit-details-marker { display: none; }
+  .think summary::after { content: "▾"; margin-left: auto; color: var(--muted); transition: transform .2s; }
+  .think[open] summary::after { transform: rotate(180deg); }
+  .think ol { margin: 12px 0 2px; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .think li { display: flex; gap: 12px; align-items: flex-start; font-size: .88rem; line-height: 1.5; color: var(--muted); }
+  .think li b { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--mint); color: var(--bg); display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 600; }
+  .think li em { font-style: normal; font-weight: 600; color: var(--white); }
+  .cand .more { margin-top: 12px; border: 0; border-radius: 999px; background: var(--bg); color: var(--white); padding: 7px 14px; font-size: .76rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .cand .more:hover { opacity: .85; }
+  .d-wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center; margin: 10px 0 6px; }
+  .d-phone { flex: none; width: 176px; height: 358px; padding: 8px; border-radius: 30px; background: #0c0b0e; box-shadow: 0 0 0 2px #3D3946, 0 18px 36px rgba(0,0,0,.4); }
+  .d-phone .phone-screen { border-radius: 23px; }
+  .d-phone .s-name { font-size: 1.6rem; } .d-phone .s-slo { font-size: .62rem; max-width: 130px; } .d-phone .appicon { width: 54px; height: 54px; }
+  .d-side { flex: 1; min-width: 200px; display: grid; gap: 12px; }
+  .d-side h4 { font-size: .74rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; letter-spacing: .02em; }
+  .bubble { background: var(--bg); border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 14px; font-size: .88rem; line-height: 1.45; font-weight: 500; }
+  .d-note { font-size: .72rem; color: var(--muted); margin-top: 8px; }
+  #cert { width: 100%; max-width: 280px; border-radius: 18px; margin: 12px auto 8px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .cert-opt { display: flex; gap: 8px; justify-content: center; align-items: center; font-size: .84rem; font-weight: 500; margin-bottom: 14px; cursor: pointer; }
+  .cert-opt input { width: 18px; height: 18px; accent-color: var(--green); }
+  #confetti { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
+
   /* ---------- 가독성 폰트 서식: 전체 고딕, 볼드(700+) 미사용 ---------- */
   body { font-weight: 400; }
   .pill, .t-mint, .cand h3, .stamp strong, .funnel .n, .card-title, .btn-main, .steps-card h2, .band h2, .phase .dday, .modal-box h3 { font-weight: 600; letter-spacing: -.03em; }
@@ -318,6 +347,7 @@
     </div>
 
     <div class="phase down" id="phase" role="status">⏳ 투표 상태를 확인하고 있습니다…</div>
+    <button type="button" class="cal-btn" id="cal-btn" onclick="addToCalendar()">📅 마감 알림 캘린더에 추가</button>
   </div>
 </header>
 
@@ -349,12 +379,20 @@
       <span class="step-label">STEP 01 · 후보 선택</span>
       <h2 class="card-title">최종 후보 5개 중 1개를 선택해 주세요</h2>
       <p class="card-sub">카드를 클릭하면 선택됩니다. 휴대폰 번호 기준 1인 1표입니다.</p>
-      <div class="cands" id="cands" role="radiogroup" aria-label="최종 후보"></div>
+      <details class="think" open>
+      <summary>💡 투표 전, 잠깐 생각해 보세요</summary>
+      <ol>
+        <li><b>1</b><span><em>소리 내어 불러보세요.</em> 매일 쓰는 앱이니 부르기 쉽고 입에 잘 붙어야 해요.</span></li>
+        <li><b>2</b><span><em>한 번 듣고 기억되나요?</em> 동료에게 “그 앱 켜봤어?”라고 말해 본다고 상상해 보세요.</span></li>
+        <li><b>3</b><span><em>우리 문화와 어울리나요?</em> 위닝룰(도전·연결·존중)을 담은 이름인지 살펴보세요.</span></li>
+      </ol>
+    </details>
+    <div class="cands" id="cands" role="radiogroup" aria-label="최종 후보"></div>
     </section>
 
     <section class="card">
       <span class="step-label">STEP 02 · 참여자 정보</span>
-      <h2 class="card-title">기프티콘 발송·내역 조회용 정보를 입력해 주세요</h2>
+      <h2 class="card-title">쿠폰 발송·내역 조회용 정보를 입력해 주세요</h2>
       <p class="card-sub">설정한 숫자 4자리 비밀번호로 투표 기간 내 내 투표를 확인하고 수정할 수 있습니다.</p>
       <form id="vote-form" onsubmit="submitVote(event)" autocomplete="off">
         <div class="form-grid">
@@ -362,14 +400,14 @@
             <select id="v-company" required></select></div>
           <div class="fg"><label for="v-name">성함 <span class="req">*</span></label>
             <input type="text" id="v-name" placeholder="예: 홍길동" maxlength="30" required></div>
-          <div class="fg"><label for="v-phone">휴대폰 번호 (기프티콘 수신용) <span class="req">*</span></label>
+          <div class="fg"><label for="v-phone">휴대폰 번호 (쿠폰 수신용) <span class="req">*</span></label>
             <input type="tel" id="v-phone" placeholder="010-1234-5678" maxlength="13" inputmode="numeric" required></div>
           <div class="fg"><label for="v-pin">본인 확인 비밀번호 (숫자 4자리) <span class="req">*</span></label>
             <input type="password" id="v-pin" inputmode="numeric" maxlength="4" placeholder="예: 1234" required></div>
         </div>
         <div class="consent"><label>
           <input type="checkbox" id="v-consent" required>
-          <span>[필수] 중복 투표 방지, 투표 내역 조회·수정 및 추첨 기프티콘 발송을 위한 개인정보(계열사, 성함, 연락처) 수집·이용에 동의합니다.</span>
+          <span>[필수] 중복 투표 방지, 투표 내역 조회·수정 및 추첨 쿠폰 발송을 위한 개인정보(계열사, 성함, 연락처) 수집·이용에 동의합니다.</span>
         </label></div>
         <button type="submit" class="btn-main" id="submit-btn">🗳️ 투표 완료하기</button>
       </form>
@@ -429,6 +467,30 @@
   </div>
 </div>
 
+
+<!-- 후보 상세 -->
+<div class="modal" id="detail" onclick="if(event.target===this)closeModal('detail')">
+  <div class="modal-box" style="max-width:500px">
+    <h3 id="d-title"></h3>
+    <p class="sm">이 이름이 앱에서 이렇게 쓰이면 어떨까요?</p>
+    <div id="d-body"></div>
+    <p class="d-note">※ 이해를 돕기 위한 예시 문구이며, 실제 앱 화면·문구와 다를 수 있습니다.</p>
+    <div class="modal-actions"><button type="button" class="btn-chip" id="d-pick" onclick="pickFromDetail()">이 후보 선택하기</button><button type="button" class="btn-chip ghost" onclick="closeModal('detail')">닫기</button></div>
+  </div>
+</div>
+
+<!-- 투표 완료 · 인증 카드 -->
+<div class="modal" id="done" onclick="if(event.target===this)closeModal('done')">
+  <div class="modal-box" style="max-width:440px;text-align:center">
+    <h3 id="done-title"></h3>
+    <p class="sm" id="done-body"></p>
+    <canvas id="cert" width="1080" height="1350"></canvas>
+    <label class="cert-opt"><input type="checkbox" id="cert-cand" onchange="drawCert()"> 카드에 내가 고른 후보도 넣기 (기본은 비공개)</label>
+    <div class="modal-actions" style="justify-content:center"><button type="button" class="btn-chip" onclick="saveCert()">📥 인증 카드 저장</button><button type="button" class="btn-chip ghost" onclick="closeModal('done')">닫기</button></div>
+  </div>
+</div>
+<canvas id="confetti"></canvas>
+
 <!-- 관리자 모달 -->
 <div class="modal" id="admin-modal" onclick="if(event.target===this)closeModal('admin-modal')">
   <div class="modal-box">
@@ -484,6 +546,8 @@ const CANDIDATES = [
     mean: "구성원의 작은 실천과 칭찬이 쌓여 공동체를 이룬다는 의미", proposals: null, merged: "" }
 ];
 const NUMS = ["①","②","③","④","⑤"];
+const USES = {"상상잇": {"noti": "🔔 상상잇 · 동료의 칭찬이 도착했어요", "greet": "좋은 아침이에요! 오늘도 상상잇다 :)", "store": "‘상상잇’ — 상상인그룹 임직원 통합앱"}, "상상온": {"noti": "🔔 상상온 · 새로운 소식이 켜졌어요", "greet": "좋은 아침, 오늘도 상상ON!", "store": "‘상상온’ — 상상인그룹 임직원 통합앱"}, "위닝온": {"noti": "🔔 위닝온 · 오늘의 위닝룰 실천, 켜볼까요?", "greet": "오늘의 작은 실천, 성공을 ON!", "store": "‘위닝온’ — 상상인그룹 임직원 통합앱"}, "SSYNG": {"noti": "🔔 SSYNG · 오늘의 소식이 동기화됐어요", "greet": "Hello! 오늘도 SSYNG!", "store": "‘SSYNG(싱)’ — 상상인그룹 임직원 통합앱"}, "상상숲": {"noti": "🔔 상상숲 · 숲에 새싹이 하나 자랐어요 🌱", "greet": "숲에 오신 걸 환영해요, 오늘도 한 그루 심어볼까요?", "store": "‘상상숲’ — 상상인그룹 임직원 통합앱"}};
+
 
 /* ---------- 상태 ---------- */
 let selectedId = null;
@@ -548,7 +612,7 @@ function renderStatus() {
   }
   el.className = "phase " + cls; el.innerHTML = html;
   btn.disabled = disabled; btn.textContent = btnText;
-  renderCandidates(); updatePhoneCap();
+  renderCandidates(); updatePhoneCap(); tickCountdown();
 }
 
 /* ---------- 후보 ---------- */
@@ -564,6 +628,7 @@ function renderCandidates() {
         <div class="nm"><h3>${esc(c.name)}</h3>${c.sub ? `<span class="sub">${esc(c.sub)}</span>` : ""}${chip}</div>
         <p class="slo">“${esc(c.slogan)}”</p>
         <p class="mean">${esc(c.mean)}</p>
+        <button type="button" class="more" data-more="${c.id}">👀 이 이름이 쓰이는 순간</button>
         ${c.merged ? `<p class="merged"><b>제안자들의 생각</b>${esc(c.merged)}</p>` : ""}
       </div>
       <span class="rule">위닝룰 · ${esc(c.rule)}</span>
@@ -571,13 +636,115 @@ function renderCandidates() {
     </div>`;
   }).join("");
 }
-$("cands").addEventListener("click", e => { const el = e.target.closest(".cand"); if (el) pick(Number(el.dataset.id)); });
+$("cands").addEventListener("click", e => {
+  const mb = e.target.closest(".more"); if (mb) { e.stopPropagation(); openDetail(Number(mb.dataset.more)); return; }
+  const el = e.target.closest(".cand"); if (el) pick(Number(el.dataset.id));
+});
 $("cands").addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("cand")) { e.preventDefault(); pick(Number(e.target.dataset.id)); }
 });
 function pick(id) {
   if (phase() !== "open") { return; }
   selectedId = id; renderCandidates();
+}
+
+
+/* ---------- 후보 상세 보기 ---------- */
+let detailId = null;
+function openDetail(id) {
+  const i = CANDIDATES.findIndex(c => c.id === id), c = CANDIDATES[i], u = USES[c.name] || {};
+  detailId = id;
+  $("d-title").textContent = `${NUMS[i]} ${c.name}${c.sub ? " · " + c.sub : ""}`;
+  $("d-body").innerHTML = `<div class="d-wrap">
+    <div class="d-phone"><span class="phone-screen"><span class="notch"></span>${window.slideMarkup(c, i).replace('class="slide ', 'class="slide on ')}</span></div>
+    <div class="d-side">
+      <div><h4>앱 알림 예시</h4><div class="bubble">${esc(u.noti)}</div></div>
+      <div><h4>첫 인사 예시</h4><div class="bubble">${esc(u.greet)}</div></div>
+      <div><h4>스토어 검색 화면</h4><div class="bubble">${esc(u.store)}</div></div>
+    </div></div>`;
+  const b = $("d-pick"); b.style.display = phase() === "open" ? "" : "none";
+  $("detail").classList.add("active");
+}
+function pickFromDetail() { if (detailId) pick(detailId); closeModal("detail"); $("cands").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" }); }
+
+/* ---------- 마감 카운트다운 · 캘린더 ---------- */
+function pad2(n) { return String(n).padStart(2, "0"); }
+function fmtLeft(ms) {
+  const t = Math.max(0, Math.floor(ms / 1000));
+  const d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+  return `${d > 0 ? d + "일 " : ""}${pad2(h)}:${pad2(m)}:${pad2(s)}`;
+}
+function tickCountdown() {
+  const p = phase(); let el = document.getElementById("ctd");
+  if (p === "closed" || (p === "open" && serverState !== "ready")) { if (el) el.remove(); return; }
+  if (p === "before" || p === "open") {
+    if (!el) { el = document.createElement("div"); el.id = "ctd"; el.className = "ctd"; $("phase").appendChild(el); }
+    el.innerHTML = p === "before" ? `⏱ 오픈까지 <b>${fmtLeft(OPEN_AT - new Date())}</b>` : `⏱ 마감까지 <b>${fmtLeft(CLOSE_AT - new Date())}</b>`;
+  }
+}
+setInterval(tickCountdown, 1000);
+function addToCalendar() {
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SSI//Naming Vote//KO", "BEGIN:VEVENT",
+    "UID:ssi-naming-vote-close@taegik.github.io", "DTSTAMP:20261201T000000Z",
+    "DTSTART:20261208T080000Z", "DTEND:20261208T143000Z",
+    "SUMMARY:[마감 임박] 통합앱 네이밍 2차 전사투표",
+    "DESCRIPTION:오늘 23:59까지 투표할 수 있어요. https://taegik.github.io/ssi-naming-contest-final-vote/",
+    "URL:https://taegik.github.io/ssi-naming-contest-final-vote/",
+    "BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:통합앱 네이밍 투표 마감 임박", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  a.download = "통합앱_네이밍_투표_마감알림.ics"; document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- 투표 완료 연출 · 인증 카드 ---------- */
+let doneCand = null;
+function showDone(chosen) {
+  doneCand = chosen;
+  $("done-title").textContent = "🎉 투표 완료! 고맙습니다";
+  $("done-body").innerText = "추첨 쿠폰 응모도 자동으로 완료되었어요.\n[내 투표 확인 · 수정] 탭에서 내역을 확인할 수 있습니다.";
+  $("cert-cand").checked = false;
+  $("done").classList.add("active");
+  document.fonts.load("600 40px Pretendard").finally(drawCert);
+  if (!REDUCED) confetti();
+}
+function drawCert() {
+  const cv = $("cert"), x = cv.getContext("2d"), W = 1080, H = 1350;
+  const F = "Pretendard, 'Noto Sans KR', sans-serif";
+  x.fillStyle = "#06383B"; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "#FFC93C"; x.lineWidth = 10; x.lineCap = "round";
+  [[900,70,940,150],[60,1200,100,1280],[1000,1230,960,1290]].forEach(l => { x.beginPath(); x.moveTo(l[0],l[1]); x.lineTo(l[2],l[3]); x.stroke(); });
+  const rr = (px,py,w,h,r) => { x.beginPath(); x.roundRect(px,py,w,h,r); };
+  rr(90, 160, 900, 1000, 70); x.fillStyle = "#FFC93C"; x.fill();
+  x.fillStyle = "#06383B"; x.textAlign = "center";
+  // logo
+  x.save(); x.translate(540, 250); x.scale(.15, .15); x.translate(-610, 0);
+  x.fill(new Path2D("M741 36L704 18L664 6L629 1L593 1L557 6L517 18L485 33L452 55L419 86L403 106L384 136L368 172L360 200L355 231L354 266L358 303L355 352L342 395L319 435L287 469L257 490L224 505L164 522L117 546L89 567L64 592L46 615L22 658L7 703L1 743L1 779L4 804L17 852L40 898L73 940L108 970L143 991L187 1008L228 1016L275 1017L315 1011L348 1001L384 984L418 961L441 940L468 907L485 879L499 847L507 820L513 781L513 743L509 707L512 667L523 628L535 603L548 583L581 548L615 525L649 511L704 496L747 474L788 442L820 405L845 361L862 308L867 250L861 202L846 155L818 106L783 67Z")); x.beginPath(); x.arc(963, 761, 257, 0, 7); x.fill(); x.restore();
+  x.font = `600 58px ${F}`; x.fillText("상상인 통합앱 네이밍", 540, 520);
+  x.font = `600 110px ${F}`; x.fillText("나도 투표했어요!", 540, 680);
+  x.font = `500 44px ${F}`; x.fillText("2차 전사투표 · 12.02 ~ 12.08", 540, 770);
+  const show = $("cert-cand").checked && doneCand;
+  rr(240, 840, 600, 150, 75); x.fillStyle = "#06383B"; x.fill();
+  x.fillStyle = "#FFC93C"; x.font = `600 ${show ? 70 : 52}px ${F}`;
+  x.fillText(show ? doneCand.name : "내 한 표는 비밀 🤫", 540, show ? 937 : 930);
+  x.fillStyle = "#06383B"; x.font = `500 38px ${F}`; x.fillText("우리 앱 이름, 우리가 정합니다", 540, 1090);
+  x.fillStyle = "#F7F8F6"; x.font = `500 34px ${F}`; x.fillText("상상인그룹 임직원 누구나 · 12.08(화)까지", 540, 1260);
+}
+function saveCert() {
+  const a = document.createElement("a"); a.href = $("cert").toDataURL("image/png"); a.download = "나도_투표했어요_통합앱_네이밍.png";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function confetti() {
+  const cv = $("confetti"), x = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#FFC93C", "#00B1AE", "#FFF1D0", "#FF8A7A", "#F7F8F6"];
+  const ps = Array.from({ length: 140 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * .5, w: 6 + Math.random() * 8, h: 10 + Math.random() * 10, c: cols[Math.floor(Math.random() * cols.length)], vy: 3 + Math.random() * 4, vx: -2 + Math.random() * 4, r: Math.random() * 6, vr: -.2 + Math.random() * .4 }));
+  const t0 = performance.now();
+  (function frame(t) {
+    const k = t - t0; x.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); });
+    if (k < 3200) requestAnimationFrame(frame); else x.clearRect(0, 0, cv.width, cv.height);
+  })(t0);
 }
 
 /* ---------- 폼 공통 ---------- */
@@ -623,7 +790,7 @@ async function submitVote(e) {
     const payload = { action: editCreds ? "update" : "create", candidateId: chosen.id, candidateName: chosen.name, company, name, phone, pin };
     const r = await api(payload);
     if (r.status === "ok") {
-      dialog(`🎉 [${chosen.name}]에 한 표 완료!`, "기프티콘 추첨에 자동 응모되었습니다.\n[내 투표 확인 · 수정] 탭에서 설정한 비밀번호로 내역을 확인할 수 있어요.");
+      showDone(chosen);
       $("vote-form").reset(); selectedId = null;
     } else if (r.status === "updated") {
       dialog(`✅ [${chosen.name}](으)로 수정되었습니다`, "투표 내역이 변경되었습니다.");
@@ -742,7 +909,7 @@ let phoneIdx = 0, phoneTimer = null, phonePausedUntil = 0;
 const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function renderPhone() {
-  const slideHTML = (c, i) => `
+  const slideHTML = window.slideMarkup = (c, i) => `
     <span class="slide ${c.cls}" aria-hidden="true">
       <span class="sb"><span>9:41</span><span>●●● ▮</span></span>
       <span class="appicon">${LOGO_SVG(ICON_COLOR[c.cls])}</span>

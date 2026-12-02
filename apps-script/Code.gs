@@ -1,5 +1,5 @@
 /**
- * 상상인그룹 통합앱 네이밍 2차 전사투표 — Google Apps Script (v2)
+ * 상상인그룹 통합앱 네이밍 2차 전사투표 — Google Apps Script (v3)
  *
  * [보안 설계]
  *  - doGet 은 개인정보를 절대 반환하지 않습니다 (연결 확인용 ping 만 응답).
@@ -7,17 +7,18 @@
  *  - 비밀번호 4자리는 SHA-256(솔트 포함) 해시로만 저장합니다.
  *  - 관리자 기능(집계·DB 다운로드)은 스크립트 속성(ADMIN_TOKEN)과 일치할 때만 동작합니다.
  *  - 투표 오픈/마감 시각을 서버에서도 검사합니다.
+ *  - 'stats' 는 계열사별 참여 인원수(숫자)만 공개합니다. 후보별 득표·개인정보는 포함하지 않습니다.
  *
  * [최초 1회 설정]  프로젝트 설정 > 스크립트 속성 에 아래 2개를 추가하세요.
  *   ADMIN_TOKEN : 관리자 전용 비밀번호 (길고 추측하기 어려운 문자열)
  *   PIN_SALT    : 임의의 긴 문자열 (한 번 정하면 바꾸지 마세요 — 바꾸면 기존 비밀번호 조회가 불가)
  */
 
-var API_VERSION = 2;
+var API_VERSION = 3;
 var OPEN_AT  = new Date('2026-12-02T00:00:00+09:00');
 var CLOSE_AT = new Date('2026-12-08T23:59:59+09:00');
 var VALID_IDS = [11, 12, 13, 14, 15];
-var VALID_COMPANIES = ['상상인', '상상인저축은행', '상상인플러스저축은행', '상상인증권', '메디카코리아',
+var VALID_COMPANIES = ['상상인그룹', '상상인', '상상인플러스', '상상인저축은행', '상상인플러스저축은행', '상상인증권', '메디카코리아',
                        '엠아이텍', '바스노바', '시너지이노베이션', '상상인선박기계', '뉴로바이오젠'];
 var HEADERS = ['참여일시', '후보ID', '선택후보', '계열사', '성함', '연락처', '비밀번호(해시)'];
 var MAX_FAILS = 5;            // 비밀번호 연속 오류 허용 횟수
@@ -93,6 +94,21 @@ function doPost(e) {
                      company: all[k][3], name: all[k][4], phone: String(all[k][5]) });
       }
       return json_({ status: 'ok', votes: votes });
+    }
+
+    // ---------- 계열사별 참여 현황 (인원수만 공개 · 20초 캐시) ----------
+    if (action === 'stats') {
+      var cache = CacheService.getScriptCache(), hit = cache.get('stats_v1');
+      if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+      var rowsS = sheet_().getDataRange().getValues(), counts = {}, total = 0;
+      VALID_COMPANIES.forEach(function (c) { counts[c] = 0; });
+      for (var q = 1; q < rowsS.length; q++) {
+        var cn = rowsS[q][3];
+        if (counts.hasOwnProperty(cn)) { counts[cn]++; total++; }
+      }
+      var out = JSON.stringify({ status: 'ok', total: total, counts: counts });
+      cache.put('stats_v1', out, 20);
+      return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
     }
 
     // ---------- 일반 참여자 ----------

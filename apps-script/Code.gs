@@ -37,8 +37,13 @@ function hashPin_(phone, pin) {
   return raw.map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
 }
 
+var TARGET_SHEET = '발송대상';
+var REPORT_TO = 'sioll@naver.com';
+var REPORT_LAST = new Date('2026-12-08T08:00:00+09:00'); // 마지막 발송일
+
 function sheet_() {
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheets().filter(function (s) { return s.getName() !== TARGET_SHEET; })[0];
   if (sh.getLastRow() === 0) { sh.appendRow(HEADERS); }
   return sh;
 }
@@ -161,4 +166,44 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+
+/* ===== 미참여 임직원 연락처 일일 리포트 (12/3~12/8 08:00, 이후 자동 중지) =====
+ * - '발송대상' 시트 A열: 문자 발송 대상 번호(숫자 11자리, 텍스트)
+ * - 투표 시트 F열(연락처)과 숫자만 비교 → 미참여 번호를 txt로 메일 첨부
+ */
+function sendDailyNonVoters() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var tsh = ss.getSheetByName(TARGET_SHEET);
+  if (!tsh) throw new Error('발송대상 시트가 없습니다');
+  var targets = tsh.getRange(1, 1, Math.max(tsh.getLastRow(), 1), 1).getValues()
+    .map(function (r) { return digits_(r[0]); }).filter(function (x) { return x.length >= 10; });
+  var voted = {};
+  var rows = sheet_().getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) { var p = digits_(rows[i][5]); if (p) voted[p] = true; }
+  var rest = targets.filter(function (p) { return !voted[p]; });
+  var tz = 'Asia/Seoul';
+  var today = Utilities.formatDate(new Date(), tz, 'yyyyMMdd');
+  var blob = Utilities.newBlob(rest.join('\n') + '\n', 'text/plain', '미참여_' + today + '.txt');
+  MailApp.sendEmail({
+    to: REPORT_TO,
+    subject: '[통합앱 네이밍 2차투표] 미참여 임직원 연락처 ' + rest.length + '명 (' + today + ')',
+    body: '발송 대상 ' + targets.length + '명 중 참여 ' + (targets.length - rest.length) + '명, 미참여 ' + rest.length +
+      '명입니다.\n첨부 txt: 한 줄에 번호 1개(하이픈 없음).\n기준 시각: ' + Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm') +
+      '\n(마지막 발송: 12/8 08:00, 이후 자동 중지)',
+    attachments: [blob]
+  });
+  if (new Date() >= new Date(REPORT_LAST.getTime() - 60 * 60 * 1000)) stopDailyTrigger();
+}
+
+function setupDailyTrigger() {
+  stopDailyTrigger();
+  ScriptApp.newTrigger('sendDailyNonVoters').timeBased().atHour(8).nearMinute(0).everyDays(1).inTimezone('Asia/Seoul').create();
+}
+
+function stopDailyTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'sendDailyNonVoters') ScriptApp.deleteTrigger(t);
+  });
 }
